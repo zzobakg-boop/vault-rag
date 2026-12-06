@@ -27,7 +27,10 @@ def search_wiki(query, top_k=5):
     env.pop("NODE_OPTIONS", None)
     try:
         out = subprocess.run(
-            ["qmd", "vsearch", query, "-c", COLLECTION, "-n", str(top_k)],
+            # 2026-12-05 속도: vsearch(질문 불리기+벡터 4번, 6~79초) → 낱말+뜻 한 번씩·다시 매기기 없음(3~4초).
+            #   채점(11문제 상위 5): 빠른 길 9 · vsearch 8 · 정밀 8. ~/.local/share/jacob/speedup/qmd_eval.py
+            ["qmd", "query", "lex: %s\nvec: %s" % (query.replace("\n", " "), query.replace("\n", " ")),
+             "--no-rerank", "-c", COLLECTION, "-n", str(top_k)],
             capture_output=True, text=True, env=env, timeout=90,
         )
         if out.stdout.strip():
