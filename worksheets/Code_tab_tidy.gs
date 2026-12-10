@@ -157,10 +157,10 @@ function tidyWriteIndex_(ss, index, order) {
   rows.push(['🗂 정리한 때: ' + Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd HH:mm') + ' · 메뉴 📋 제출 보기 → 🗂 탭 정리하기로 다시 정리', '', '', '']);
 
   index.clear();
+  index.getRange(2, 3, rows.length - 1, 2).setNumberFormat('@');   // 날짜는 글자로(A열 아님) — 값보다 먼저 건다
   index.getRange(1, 1, rows.length, 4).setValues(rows);
   index.getRange(1, 1, 1, 4).setFontWeight('bold').setBackground('#f3f3f3');
   heads.forEach(function (r) { index.getRange(r, 1, 1, 4).setFontWeight('bold').setFontSize(12); });
-  index.getRange(2, 3, rows.length - 1, 2).setNumberFormat('@');   // 날짜는 글자로(A열 아님)
   index.setColumnWidth(1, 620);
   index.setColumnWidths(2, 3, 90);
   index.setFrozenRows(1);
