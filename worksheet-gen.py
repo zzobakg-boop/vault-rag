@@ -5328,6 +5328,9 @@ def main():
             h = h[:i] + '<script id="ws-hero-ba-js">' + open(os.path.join(_dd, 'hero_ba.js'), encoding='utf-8').read() + '</script>\n' + h[i:]
         # 다른 창에 갔다 오면 뜨던 «하던 곳» 안내(ws_design/refocus.*, 11/10)는 2026-11-11 천대현 «계속 뜨는데 실효성이 별로 없다 → 끄자»로 뺐다.
         #   노트북 덮기·화면 꺼짐·알림 클릭도 15초 넘으면 다 떠 딴짓과 못 가르고, 학생만 보고 닫으면 끝이라 남는 게 없었다. 되살리려면 vault-rag b6fb9d5.
+        # 2026-12-13 디자인 지시 — 단추·입력이 있는 판(수업용·복습용·정답편)에 ws_design/touch.css. 손가락 화면에서만 누를 곳 44px.
+        if '<button' in h:
+            h = h.replace('</head>', '<style id="ws-touch-css">' + open(os.path.join(_dd, 'touch.css'), encoding='utf-8').read() + '</style>\n</head>', 1)
         if not _design:
             return h
         _css = open(os.path.join(_dd, _design + '.css'), encoding='utf-8').read()

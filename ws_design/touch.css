@@ -1,0 +1,12 @@
+/* 2026-12-13 디자인 지시(시스템 [지시]·천대현 «디자인 전문가 도구로 다듬기») — 손가락 화면에서만 누를 곳 44px.
+   @media (pointer:coarse) 안이라 컴퓨터(마우스) 화면 모양은 그대로다. 색·글꼴은 건드리지 않는다.
+   문장 속 낱말 단추(.lm-n)·빈칸(.blank-input)은 넣지 않는다 — 줄 간격이 벌어지고, 글 속 누를 곳은 WCAG 2.5.8 예외다. */
+@media (pointer:coarse){
+  .pk-b,.btn,.wt-chip,.wt-pick,.hero-keyword,.v2-fold,.hg-zin,
+  .container select,.activity-input{min-height:44px}
+  .pk-prev,.pk-next,.vcd-prev,.vcd-next,.hg-zin{min-width:44px;min-height:44px}
+  .wt-chip,.hero-keyword{display:inline-flex;align-items:center}
+  /* 저장·채점 줄(v2.css .control-bar .btn min-height:32px)과 홀로그램 지도 단추는 뒤에 오는 규칙이 이겨서 !important로 올린다 */
+  .control-bar .btn,.control-bar button,.hg-modes button{min-height:44px!important}
+  .hg-zoom button{min-width:44px!important;min-height:44px!important}
+}
