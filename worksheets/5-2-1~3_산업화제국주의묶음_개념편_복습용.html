@@ -16,10 +16,10 @@ body {
   border-radius: 16px; padding: 32px;
   box-shadow: 0 2px 20px rgba(0,0,0,0.08);
 }
-h1 { font-size: 1.5em; margin: 20px 0 12px; color: #1d1d1f; border-bottom: 2px solid #007aff; padding-bottom: 8px; }
+h1 { font-size: 1.5em; margin: 20px 0 12px; color: #1d1d1f; border-bottom: 2px solid #0066d6; padding-bottom: 8px; }
 h2 {
   font-size: 1.3em; margin: 30px 0 12px; color: #1d1d1f; font-weight: 800;
-  letter-spacing: -0.01em; padding: 8px 0 8px 14px; border-left: 6px solid #007aff;
+  letter-spacing: -0.01em; padding: 8px 0 8px 14px; border-left: 6px solid #0066d6;
   background: linear-gradient(90deg, #f2f6ff, rgba(255,255,255,0));
   border-radius: 0 8px 8px 0;
 }
@@ -63,7 +63,7 @@ table { border-radius: 10px; overflow: hidden; }
 .ws-fold-2c .ws-fold-body > :not(figure) { grid-column: 2; }
 @media (max-width: 640px) { .ws-fold-2c .ws-fold-body { display: block; } }
 blockquote {
-  border-left: 3px solid #007aff; padding: 6px 14px; margin: 6px 0;
+  border-left: 3px solid #0066d6; padding: 6px 14px; margin: 6px 0;
   background: #f8f9ff; border-radius: 0 8px 8px 0; font-size: 0.93em;
 }
 /* 🎮 인물 선택 활동 — 2026-09-03. 표를 정답으로 주지 않고 학생이 고르게 한다.
@@ -94,7 +94,7 @@ blockquote {
 .pk-card.pk-set img { filter: none; }
 .pk-card.pk-set { border-color: #9aa4b2; background: #fdfdfe; }
 .pk-name { font-weight: 800; font-size: 0.9em; margin-top: 2px; color: #1c242f; }
-.pk-sit { font-size: 0.78em; color: #6b7482; line-height: 1.5; margin: 3px 0 8px; min-height: 2.2em; }
+.pk-sit { font-size: 0.78em; color: #636b78; line-height: 1.5; margin: 3px 0 8px; min-height: 2.2em; }
 .pk-btns { display: flex; gap: 5px; }
 .pk-b { flex: 1; border: 1.5px solid #d5dae1; background: #fff; border-radius: 8px;
   padding: 6px 2px; font: inherit; font-size: 0.78em; font-weight: 700; color: #55607a; cursor: pointer; }
@@ -170,7 +170,7 @@ code { background: #f1f3f7; border: 1px solid #e2e6ec; border-radius: 5px;
   padding: 1px 5px; font-size: .92em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   color: #384a63; }
 .pk-c0 { border-color: #1f6feb; color: #1a5fc8; }
-.pk-c1 { border-color: #b8862b; color: #9a6f1e; }
+.pk-c1 { border-color: #886320; color: #9a6f1e; }
 .pk-c2 { border-color: #6b4fbb; color: #5b41a4; }
 .pk-c3 { border-color: #1a7a60; color: #15705a; }
 /* 옵션이 3개 이상이면 버튼을 세로로 — 가로로 늘어놓으면 폰에서 글자가 잘린다 */
@@ -187,7 +187,7 @@ code { background: #f1f3f7; border: 1px solid #e2e6ec; border-radius: 5px;
 .pk-grid.pk-swipe .pk-card { flex: 0 0 min(270px, 78%); scroll-snap-align: start; }
 .pk-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 4px; }
 .pk-nav button { border: 1px solid #cfc8b6; background: #fff; border-radius: 8px; padding: 5px 14px; cursor: pointer; font-size: .95em; }
-.pk-pos { font-size: .86em; color: #8a8272; font-variant-numeric: tabular-nums; }
+.pk-pos { font-size: .86em; color: #6f695c; font-variant-numeric: tabular-nums; }
 .pk-win.pk-has-photo { position: relative; }
 .pk-gold .pk-win img[hidden], .pk-wtag[hidden] { display: none; }   /* 카드 결 규칙(display:block)이 hidden을 이긴다 — 지도·사진이 둘 다 보였다 */
 .pk-done .pk-win.pk-has-photo { cursor: pointer; }
@@ -268,7 +268,7 @@ code { background: #f1f3f7; border: 1px solid #e2e6ec; border-radius: 5px;
 .ws-seesaw-chip.ws-l { left: 50%; margin-left: -334px; border-color: #c62c3c; color: #c62c3c; }
 .ws-seesaw-chip.ws-r { left: 50%; margin-left: 166px; border-color: #1e5ca8; color: #1e5ca8; }
 .ws-seesaw-note {
-  text-align: center; font-size: 0.84em; color: #6b7482; margin: 0 0 8px;
+  text-align: center; font-size: 0.84em; color: #636b78; margin: 0 0 8px;
 }
 .ws-seesaw-out {
   text-align: center; font-size: 1.02em; font-weight: 700; color: #15705a;
@@ -339,7 +339,7 @@ code { background: #f1f3f7; border: 1px solid #e2e6ec; border-radius: 5px;
 .ws-gr-legend .gr-key i.gr-band-key { height: 12px; background: #f8c98a; opacity: .8; }
 .ws-gr-ctl { display: flex; align-items: center; gap: 10px; }
 .ws-gr-play { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #c9d1db; background: #fff; font-size: 16px; cursor: pointer; }
-.ws-gr-play:focus-visible, .ws-gr-range:focus-visible { outline: 3px solid #007aff; outline-offset: 2px; }
+.ws-gr-play:focus-visible, .ws-gr-range:focus-visible { outline: 3px solid #0066d6; outline-offset: 2px; }
 .ws-gr-range { flex: 1; accent-color: #243040; min-width: 0; }
 .ws-gr-read { min-height: 3.2em; margin-top: 8px; font-size: .95em; line-height: 1.6; color: #1f2937; }
 .ws-gr-src { font-size: .8em; color: #6b7280; margin-top: 4px; }
@@ -470,7 +470,7 @@ code { background: #f1f3f7; border: 1px solid #e2e6ec; border-radius: 5px;
 .ws-sw-h { display: none; }
 .ws-sw-nav { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 6px 0 12px; }
 .ws-sw-nav button { border: 1px solid #cfc4ae; background: #fff; color: #6b5a3a; border-radius: 8px; padding: 6px 14px; font-size: .9em; cursor: pointer; }
-.ws-sw-count { font-size: .8em; color: #8a7a5c; }
+.ws-sw-count { font-size: .8em; color: #76684f; }
 @media (max-width: 520px) { .ws-sw-stage { padding: 4px 10px 2px; } .ws-sw-tab { font-size: .74em; padding: 7px 2px; } }
 /* 2026-10-12 사회 7-4 — :::넘김 카드뉴스 */
 .ws-sw.sw-news { border-color: #2f4a6b; background: #fff; max-width: 600px; margin: 18px auto; }   /* 2026-10-15 천대현 «보충 카드가 가로·세로 너무 크다» — 본문 폭(736px) 다 쓰던 것을 600px로 */
@@ -516,8 +516,8 @@ code { background: #f1f3f7; border: 1px solid #e2e6ec; border-radius: 5px;
 @media print { .ws-read { background: #fff; border-left-color: #999; } }
 /* ✍️ 해 보는 곳 — 2026-10-06. 계열 넷: 파랑=빈칸(본문) · 황토=교과서 · 슬레이트=읽는 곳 · 초록=직접 해 보는 곳 */
 .ws-do { background: #f2f8f3; border: 1px solid #cfe5d5; border-radius: 16px; padding: 14px 20px 18px; margin: 30px 0; }
-.ws-do > h2 { margin-top: 8px; border-left-color: #2f8f55; background: linear-gradient(90deg, #dff0e4, rgba(255,255,255,0)); }
-.ws-do-tag { display: inline-block; background: #2f8f55; color: #fff; font-size: 0.76em; font-weight: 700;
+.ws-do > h2 { margin-top: 8px; border-left-color: #277847; background: linear-gradient(90deg, #dff0e4, rgba(255,255,255,0)); }
+.ws-do-tag { display: inline-block; background: #277847; color: #fff; font-size: 0.76em; font-weight: 700;
   letter-spacing: 0.02em; padding: 3px 11px; border-radius: 999px; }
 .ws-do + .ws-do { margin-top: 18px; }
 @media (max-width: 560px) { .ws-do { padding: 10px 6px 14px; margin-left: -10px; margin-right: -10px; border-radius: 12px; } }
@@ -631,7 +631,7 @@ code { background: #f1f3f7; border: 1px solid #e2e6ec; border-radius: 5px;
   background: #fbf9f4; overflow: hidden; }
 .ws-cmp-head { display: flex; }
 .ws-cmp-head span { flex: 1; text-align: center; padding: 9px 6px; font-weight: 700;
-  font-size: .95em; color: #fff; background: #8a7a5c; }
+  font-size: .95em; color: #fff; background: #76684f; }
 .ws-cmp-head span:first-child { background: #9a7b3c; }
 .ws-cmp-head span:last-child { background: #5b6b8a; }
 .ws-cmp-tabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 9px 10px 4px; }
@@ -651,7 +651,7 @@ code { background: #f1f3f7; border: 1px solid #e2e6ec; border-radius: 5px;
   padding: 8px 0 10px; }
 .ws-cmp-nav button { border: 1px solid #cfc4ae; background: #fff; color: #6b5a3a;
   border-radius: 8px; padding: 4px 12px; font-size: .84em; cursor: pointer; font-family: inherit; }
-.ws-cmp-count { font-size: .8em; color: #8a7a5c; }
+.ws-cmp-count { font-size: .8em; color: #76684f; }
 @media (max-width: 520px) { .ws-cmp-slide img { max-height: 190px; } }
 @media print { .ws-cmp-slide[hidden] { display: flex !important; } }  /* 인쇄엔 전부 편다 */
 
@@ -671,8 +671,8 @@ code { background: #f1f3f7; border: 1px solid #e2e6ec; border-radius: 5px;
 .ws-flip-f { background: #f3f0e8; border: 2px solid #cfc4ae; }
 .ws-flip-f b { font-size: 1.15em; color: #3d3116; }
 .ws-flip-f i { font-style: normal; font-size: .84em; color: #6b5a3a; text-align: center; line-height: 1.4; }
-.ws-flip-f u { text-decoration: none; font-size: .74em; color: #a08a5c; margin-top: 6px; }
-.ws-flip-b { background: #fffdf6; border: 2px solid #b8862b; transform: rotateY(180deg); justify-content: flex-start; }
+.ws-flip-f u { text-decoration: none; font-size: .74em; color: #796846; margin-top: 6px; }
+.ws-flip-b { background: #fffdf6; border: 2px solid #886320; transform: rotateY(180deg); justify-content: flex-start; }
 .ws-flip-b img { width: 100%; height: 136px; object-fit: cover; border-radius: 7px; }
 .ws-flip-b i { font-style: normal; font-size: .76em; color: #4a3f2a; text-align: center; line-height: 1.42; margin-top: 7px; }
 @media (prefers-reduced-motion: reduce) { .ws-flip-in { transition: none; } }
@@ -735,7 +735,7 @@ code { background: #f1f3f7; border: 1px solid #e2e6ec; border-radius: 5px;
 .rd-panel p { margin: 0 0 6px; font-size: .93em; color: #3a4351; line-height: 1.7; }
 .rd-panel i { font-style: normal; font-size: .86em; color: #6b7480; }
 .rd-go { display: inline-block; margin-left: 8px; font-size: .82em; font-weight: 700;
-  color: #b8862b; border-bottom: 1px dashed #b8862b; cursor: pointer; }
+  color: #886320; border-bottom: 1px dashed #886320; cursor: pointer; }
 .rd-flash { animation: rdflash 1.5s ease-out 1; }
 /* 🎯 도식 통합 모드 — 도식 칸을 눌러 그 자리에서 펼친다(세로 증가 0) */
 .rad-onfig .rd-fig { position: relative; }
@@ -810,8 +810,8 @@ code { background: #f1f3f7; border: 1px solid #e2e6ec; border-radius: 5px;
   font-weight: 700; line-height: 1.15; text-align: center; }
 .vcd-ko { font-size: .92em; color: #3d3116; margin-top: 4px; font-weight: 700; text-align: center; }
 .vcd-ko-solo { font-size: 1.22em; margin-top: auto; color: #6b4f14; }
-.vcd-turn { font-size: .7em; color: #a08a5c; margin-top: auto; padding-top: 4px; }
-.vcd-b { background: #fffdf6; border: 2px solid #b8862b; transform: rotateY(180deg);
+.vcd-turn { font-size: .7em; color: #796846; margin-top: auto; padding-top: 4px; }
+.vcd-b { background: #fffdf6; border: 2px solid #886320; transform: rotateY(180deg);
   justify-content: flex-start; padding: 13px 13px 11px; gap: 6px; text-align: center;
   /* 뒷면은 글이 많다 — 넘치면 카드 안에서만 스크롤한다(카드 키가 들쭉날쭉해지지 않게) */
   overflow-y: auto; }
@@ -826,14 +826,14 @@ code { background: #f1f3f7; border: 1px solid #e2e6ec; border-radius: 5px;
 .ws-vcd-nav button { border: 1px solid #cfc4ae; background: #fff; color: #6b5a3a;
   border-radius: 8px; padding: 3px 13px; font-size: .84em; cursor: pointer; font-family: inherit; }
 .ws-vcd-nav button:disabled { opacity: .32; cursor: default; }
-.vcd-count { font-size: .82em; color: #8a7a5c; font-variant-numeric: tabular-nums; }
+.vcd-count { font-size: .82em; color: #76684f; font-variant-numeric: tabular-nums; }
 /* 2026-10-08 하위 카드 — 메인 낱말카드 아래 접힘 안에 나란히(캐러셀 밖) */
 .vcd-subtag { position: absolute; top: 8px; right: 8px; font-size: .68em; font-weight: 700; color: #fff;
   background: #7a6742; border-radius: 10px; padding: 2px 8px; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
 .ws-vsub { margin: 12px 0 0; border: 1px solid #d9c48f; border-radius: 10px; background: #fffaf0; }
 .ws-vsub > summary { cursor: pointer; padding: 10px 14px; font-size: .9em; color: #6b4f14; list-style: none; }
 .ws-vsub > summary::-webkit-details-marker { display: none; }
-.ws-vsub > summary::after { content: " ▾"; color: #a08a5c; }
+.ws-vsub > summary::after { content: " ▾"; color: #796846; }
 .ws-vsub[open] > summary::after { content: " ▴"; }
 .ws-vsub > summary:focus-visible { outline: 3px solid #8a5f12; outline-offset: 2px; border-radius: 10px; }
 .ws-vsub-head { font-size: .86em; color: #5a4a2a; margin: 0 14px 10px; line-height: 1.55; }
@@ -864,14 +864,14 @@ code { background: #f1f3f7; border: 1px solid #e2e6ec; border-radius: 5px;
 }
 
 /* 📕 교과서를 펴는 자리 — 2026-09-02.
-   학습지 안에서 답이 나오는 것들(빈칸·설명 blockquote)은 전부 파랑(#007aff)이라
+   학습지 안에서 답이 나오는 것들(빈칸·설명 blockquote)은 전부 파랑(#0066d6)이라
    교과서 슬롯도 같은 파랑이면 화면상 구분이 안 됐다. 황토/크림으로 계열을 통째로 분리한다. */
 .ws-tb {
-  background: #fdf8ed; border: 1px solid #e8d9b4; border-left: 6px solid #b8862b;
+  background: #fdf8ed; border: 1px solid #e8d9b4; border-left: 6px solid #886320;
   border-radius: 0 10px 10px 0; padding: 12px 16px 14px; margin: 14px 0;
 }
 .ws-tb-tag {
-  display: inline-block; background: #b8862b; color: #fff;
+  display: inline-block; background: #886320; color: #fff;
   font-size: 0.78em; font-weight: 700; letter-spacing: 0.02em;
   padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
 }
@@ -887,7 +887,7 @@ code { background: #f1f3f7; border: 1px solid #e2e6ec; border-radius: 5px;
 .ws-tb-ask { font-size: 0.95em; color: #3d3116; font-weight: 600; line-height: 2.1; }
 .ws-tb-ask strong { color: #8a5f12; }
 .ws-tb input.activity-input {
-  border-bottom: 2px solid #b8862b; background: #fffdf5; color: #3d3116;
+  border-bottom: 2px solid #886320; background: #fffdf5; color: #3d3116;
   text-align: left; padding-left: 8px;
 }
 .ws-tb input.activity-input:focus { border-bottom-color: #8a5f12; background: #fff8e4; }
@@ -896,7 +896,7 @@ code { background: #f1f3f7; border: 1px solid #e2e6ec; border-radius: 5px;
 .callout {
   padding: 10px 14px; margin: 10px 0; border-radius: 8px; font-size: 0.9em;
 }
-.callout-info { background: #e8f4fd; border-left: 4px solid #007aff; }
+.callout-info { background: #e8f4fd; border-left: 4px solid #0066d6; }
 .callout-warning { background: #fff8e1; border-left: 4px solid #ff9500; }
 .callout-tip { background: #e8f8e8; border-left: 4px solid #34c759; }
 .callout-question { background: #f3e8fd; border-left: 4px solid #af52de; }
@@ -906,7 +906,7 @@ code { background: #f1f3f7; border: 1px solid #e2e6ec; border-radius: 5px;
   overflow-x: auto; margin: 10px 0; white-space: pre;
 }
 .blank-input {
-  border: none; border-bottom: 2px solid #007aff; background: #f8f9ff;
+  border: none; border-bottom: 2px solid #0066d6; background: #f8f9ff;
   padding: 3px 6px; font-size: 0.93em; font-family: inherit;
   text-align: center; border-radius: 4px 4px 0 0; outline: none;
   transition: all 0.3s;
@@ -944,26 +944,26 @@ code { background: #f1f3f7; border: 1px solid #e2e6ec; border-radius: 5px;
 }
 .ox-group { display: inline-flex; gap: 6px; }
 .ox-btn {
-  width: 44px; height: 44px; border: 2px solid #007aff; border-radius: 50%;
-  background: white; color: #007aff; font-size: 1.12em; font-weight: 800;
+  width: 44px; height: 44px; border: 2px solid #0066d6; border-radius: 50%;
+  background: white; color: #0066d6; font-size: 1.12em; font-weight: 800;
   cursor: pointer; transition: all 0.2s; line-height: 1;
 }
 .ox-group { gap: 9px; }
 /* OX 표 — 문장 칸은 넓게, 버튼 칸은 좁고 가운데 (2026-09-03) */
 table:has(.ox-group) td:last-child { width: 118px; text-align: center; }
-table:has(.ox-group) td:first-child { width: 46px; text-align: center; color: #6b7482; }
+table:has(.ox-group) td:first-child { width: 46px; text-align: center; color: #636b78; }
 .ox-btn:hover { background: #f0f4ff; }
-.ox-btn.selected { background: #007aff; color: white; }
+.ox-btn.selected { background: #0066d6; color: white; }
 .ox-btn.correct { background: #34c759; color: white; border-color: #34c759; }
 .ox-btn.wrong { background: #ff3b30; color: white; border-color: #ff3b30; }
 .choice-group { display: flex; flex-wrap: wrap; gap: 4px; }
 .choice-btn {
-  padding: 4px 10px; border: 1px solid #007aff; border-radius: 6px;
-  background: white; color: #007aff; font-size: 0.82em; cursor: pointer;
+  padding: 4px 10px; border: 1px solid #0066d6; border-radius: 6px;
+  background: white; color: #0066d6; font-size: 0.82em; cursor: pointer;
   transition: all 0.2s;
 }
 .choice-btn:hover { background: #f0f4ff; }
-.choice-btn.selected { background: #007aff; color: white; }
+.choice-btn.selected { background: #0066d6; color: white; }
 .choice-btn.correct { background: #34c759; color: white; border-color: #34c759; }
 .choice-btn.wrong { background: #ff3b30; color: white; border-color: #ff3b30; }
 .btn-submitted { background: #34c759 !important; cursor: default; }
@@ -974,20 +974,20 @@ table:has(.ox-group) td:first-child { width: 46px; text-align: center; color: #6
   resize: vertical; margin: 8px 0; outline: none; background: #fcfdff;
   transition: border-color .15s, background .15s;
 }
-.essay-input:focus { border-color: #007aff; background: #fff; }
-.essay-input:focus { border-color: #007aff; }
+.essay-input:focus { border-color: #0066d6; background: #fff; }
+.essay-input:focus { border-color: #0066d6; }
 .control-bar {
   position: sticky; top: 0; background: white; padding: 10px 0;
   border-bottom: 1px solid #eee; margin: -16px 0 16px; z-index: 100;
   display: flex; justify-content: space-between; align-items: center;
   flex-wrap: wrap; gap: 8px;
 }
-.score { font-size: 1.1em; font-weight: 600; color: #007aff; }
+.score { font-size: 1.1em; font-weight: 600; color: #0066d6; }
 .btn {
   padding: 7px 16px; border: none; border-radius: 8px;
   font-size: 0.88em; font-weight: 600; cursor: pointer;
 }
-.btn-primary { background: #007aff; color: white; }
+.btn-primary { background: #0066d6; color: white; }
 .btn-secondary { background: #f0f0f5; color: #333; }
 .btn-danger { background: #ff3b30; color: white; }
 .student-info {
@@ -1071,7 +1071,7 @@ table:has(.ox-group) td:first-child { width: 46px; text-align: center; color: #6
 .ws-gal-nav { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 10px 0 14px; }
 .ws-gal-nav button { border: 1px solid #cfc8b6; background: #fff; border-radius: 8px;
   padding: 6px 14px; cursor: pointer; font-family: inherit; font-size: 0.9em; color: #4a5c40; }
-.ws-gal-count { font-size: 0.86em; color: #8a8272; font-variant-numeric: tabular-nums; }
+.ws-gal-count { font-size: 0.86em; color: #6f695c; font-variant-numeric: tabular-nums; }
 .ws-figrow { display: flex; gap: 16px; justify-content: center; align-items: flex-start; flex-wrap: wrap; max-width: 100%; margin: 22px auto; }
 .ws-figrow-item { flex: 1 1 0; min-width: 200px; max-width: 320px; margin: 0; text-align: center; }
 .ws-figrow-item img { width: 100%; max-height: 340px; height: auto; object-fit: contain; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.12); }
@@ -1099,7 +1099,7 @@ table:has(.ox-group) td:first-child { width: 46px; text-align: center; color: #6
 .vid-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .ws-vid figcaption { margin-top: 8px; font-size: 0.88em; line-height: 1.6; color: #4a5344; text-align: center; }
 .ws-vid figcaption b { display: block; color: #2f3a2a; }
-.vid-meta { font-size: 0.9em; color: #8a8272; }
+.vid-meta { font-size: 0.9em; color: #6f695c; }
 /* 종이에는 포스터와 제목만 남긴다 — 재생 장식은 뜻이 없다. */
 @media print { .vid-play, .vid-scrim, .vid-badge { display: none; }
   .vid-poster { box-shadow: none; } }
@@ -1121,7 +1121,7 @@ table:has(.ox-group) td:first-child { width: 46px; text-align: center; color: #6
   line-height: 1.72; color: #3f4a3a; background: #f7f6f0; border-top: 1px solid #e6e1d4; }
 .ws-mos-cell.on .mos-note { display: block; }
 .ws-mos-cell::after { content: '눌러서 보기'; display: block; padding: 6px 12px 8px;
-  font-size: 0.74em; color: #8a8272; }
+  font-size: 0.74em; color: #6f695c; }
 .ws-mos-cell.on::after { display: none; }
 @media (max-width: 700px) {
   .ws-mos-grid { gap: 8px; }
@@ -1152,7 +1152,7 @@ figure.ws-tb-fig img, figure.ipd-fig img, .ws-figrow-item img { cursor: zoom-in;
 @media print { .ws-zoom { display: none !important; } }
 </style>
 <style id="ws-reset-css">/* 초기화 잘못 누름 막기 (천대현 11/10 «저장 누르려다 초기화 누르는 학생들이 있음») — 저장·제출 자리는 그대로 두고, 초기화만 왼쪽으로 떼어 흰 바탕 테두리 단추로 */
-.control-bar .btn.btn-reset{background:#fff;color:#d93025;border:1px solid #f3b6b0;margin-right:14px!important}
+.control-bar .btn.btn-reset{background:#fff;color:#ca2d22;border:1px solid #f3b6b0;margin-right:14px!important}
 .control-bar .btn.btn-reset:hover{background:#fff4f3}
 </style>
 <style id="ws-hero-ba-css">/* 표지 전/후 비교 (frontmatter hero_before, 2026-11-12 사회 8-7~8) — 왼쪽=전·오른쪽=후. 학생 입력칸이 아니다(저장·제출·점수 무관).
@@ -1189,6 +1189,23 @@ figure.ws-tb-fig img, figure.ipd-fig img, .ws-figrow-item img { cursor: zoom-in;
   .hba-tag{opacity:1!important;background:#fff;color:#111;border:1px solid #888}   /* 배경 인쇄를 끈 프린터에서도 이름표가 보이게 */
   .hba-tag-a{right:auto;left:calc(50% + 14px)}
   .hba-cap{color:#333}
+}
+</style>
+<style id="ws-touch-css">/* 2026-12-13 디자인 지시(시스템 [지시]·천대현 «디자인 전문가 도구로 다듬기») — 손가락 화면에서만 누를 곳 44px.
+   @media (pointer:coarse) 안이라 컴퓨터(마우스) 화면 모양은 그대로다. 색·글꼴은 건드리지 않는다.
+   문장 속 낱말 단추(.lm-n)·빈칸(.blank-input)은 넣지 않는다 — 줄 간격이 벌어지고, 글 속 누를 곳은 WCAG 2.5.8 예외다. */
+@media (pointer:coarse){
+  .pk-b,.btn,.wt-chip,.wt-pick,.hero-keyword,.v2-fold,.hg-zin,
+  .container select,.activity-input{min-height:44px}
+  .pk-prev,.pk-next,.vcd-prev,.vcd-next,.hg-zin{min-width:44px;min-height:44px}
+  .wt-chip,.hero-keyword{display:inline-flex;align-items:center}
+  /* 저장·채점 줄(v2.css .control-bar .btn min-height:32px)과 홀로그램 지도 단추는 뒤에 오는 규칙이 이겨서 !important로 올린다 */
+  .control-bar .btn,.control-bar button,.hg-modes button{min-height:44px!important}
+  .hg-zoom button{min-width:44px!important;min-height:44px!important}
+  /* 역사 확인(12/13): 맨 위 길잡이 막대(.v2-rail, 폰에선 위로 붙는다)는 칩·접기 단추가 44px(+8)이고, 채점 줄도 44px(+12)라
+     막대가 붙는 자리(top:var(--cbh))가 내려온다 → 표지 제목 첫 줄을 가리지 않게 막대 아래 여백을 14→34px */
+  .v2-rail a,.v2-rail .v2-fold{min-height:44px}
+  .v2-rail{margin-bottom:34px!important}
 }
 </style>
 <style id="ws-design-v2">/* ===== 4-3-2 디자인 시험판 v2 — 덧씌움(원본 HTML·data-id 불변) ===== */
@@ -1286,6 +1303,8 @@ blockquote.v2-task strong,blockquote.v2-key strong,.ws-tb strong{background:none
 @media (max-width:980px){.v2-rail{top:var(--cbh,52px)!important;z-index:90}}
 @media (max-width:640px){.container>.control-bar{flex-direction:row!important;justify-content:space-between!important;text-align:left!important}.control-bar .score{text-align:left!important}.control-bar .btn{margin:0!important}}
 @media (max-width:640px){.control-bar .score{white-space:normal!important;flex:1 1 auto;min-width:0;line-height:1.35}.control-bar>div:last-child{flex:none}.control-bar .btn{padding:6px 7px!important}}
+/* 12/13 폰 390: 단추가 많으면 점수가 좁은 틈에 끼어 일곱 줄로 늘어났다 → 점수 한 줄 + 단추 한 줄 */
+@media (max-width:640px){.container>.control-bar{flex-wrap:wrap!important;row-gap:4px}.control-bar .score{flex:1 1 100%!important;white-space:nowrap!important}.control-bar>div:last-child{flex:1 1 100%;justify-content:flex-end}}
 .v2-sec{scroll-margin-top:84px}@media (max-width:980px){.v2-sec{scroll-margin-top:120px}}
 
 /* 10/28 천대현: 오늘의 길 접기·펴기 + 왼쪽/위 고르기 */
@@ -1520,7 +1539,7 @@ blockquote.v2-voice .v2-who::before{content:"";position:absolute;left:44px;top:1
 <br>
 <p>산업화 이후 노동 문제와 가난 등 각종 사회 문제가 일어나자 이 체제를 비판하는 ⑫<input type="text" class="blank-input" data-answer="사회주의" data-id="12" style="width:84px" placeholder=""> 사상이 등장하였다. 이 사상을 따르는 사람들은 모든 사람이 토지나 공장과 같은 생산 수단을 공동으로 소유하면 부자와 가난한 사람 사이의 차이를 없앨 수 있다고 주장하였다. 오언은 협동을 강조하는 작업 공동체를 만들었다. 한편, 마르크스는 노동자들이 뜻을 하나로 모아 자본가들을 무너뜨리고 새로운 사회를 만들어야 한다고 주장하였다.</p>
 <br>
-<style>.ws-cast{margin:12px 0 18px;padding:10px 12px 8px;border-radius:14px;background:#f6f3ec;border:1px solid #e3dccb}.ws-cast .cast-head{font-size:.84em;font-weight:700;color:#6b5a36;margin:0 0 8px;letter-spacing:.02em}.ws-cast .cast-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px 4px}.ws-cast .cast-p{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:4px 2px 6px;font:inherit;color:inherit;cursor:pointer;border-radius:10px;text-align:center;word-break:keep-all}.ws-cast .cast-p img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid #fff;box-shadow:0 0 0 1.5px #c9b98f;margin-bottom:2px}.ws-cast .cast-p b{font-size:.84em;line-height:1.25}.ws-cast .cast-p span{font-size:.74em;color:#6a6253;line-height:1.25}.ws-cast .cast-p[aria-expanded="true"]{background:#fff}.ws-cast .cast-p[aria-expanded="true"] img{box-shadow:0 0 0 3px #b8862b}.ws-cast .cast-note p{margin:6px 2px 2px;font-size:.88em;line-height:1.55;background:#fff;border-radius:10px;padding:8px 10px;border:1px solid #e3dccb}.ws-cast .cast-note p[hidden]{display:none}.ws-cast .cast-src{font-size:.72em;color:#857c69;margin-top:4px}@media (max-width:640px){.ws-cast .cast-row{grid-template-columns:repeat(var(--n,4),1fr)}.ws-cast .cast-p img{width:56px;height:56px}}@media print{.ws-cast .cast-note p[hidden]{display:block}}</style><div class="ws-cast" role="group" aria-label="같은 공장을 보고 한 세 가지 생각 — 얼굴을 누르면 한 줄 소개"><div class="cast-head">같은 공장을 보고 한 세 가지 생각 — 얼굴을 누르면 한 줄 소개</div><div class="cast-row" style="--n:3"><button type="button" class="cast-p" aria-expanded="false" aria-controls="cast1-0" onclick="var w=this.closest('.ws-cast'),o=this.getAttribute('aria-expanded')==='true';w.querySelectorAll('.cast-p').forEach(function(b){b.setAttribute('aria-expanded','false')});w.querySelectorAll('.cast-note p').forEach(function(p){p.hidden=true});if(!o){this.setAttribute('aria-expanded','true');document.getElementById('cast1-0').hidden=false}"><img src="images/5-2_인물_스미스.webp" alt="애덤 스미스 초상" loading="lazy"><b>애덤 스미스</b><span>1723~1790</span></button><button type="button" class="cast-p" aria-expanded="false" aria-controls="cast1-1" onclick="var w=this.closest('.ws-cast'),o=this.getAttribute('aria-expanded')==='true';w.querySelectorAll('.cast-p').forEach(function(b){b.setAttribute('aria-expanded','false')});w.querySelectorAll('.cast-note p').forEach(function(p){p.hidden=true});if(!o){this.setAttribute('aria-expanded','true');document.getElementById('cast1-1').hidden=false}"><img src="images/5-2_인물_오언.webp" alt="로버트 오언 초상" loading="lazy"><b>로버트 오언</b><span>1771~1858</span></button><button type="button" class="cast-p" aria-expanded="false" aria-controls="cast1-2" onclick="var w=this.closest('.ws-cast'),o=this.getAttribute('aria-expanded')==='true';w.querySelectorAll('.cast-p').forEach(function(b){b.setAttribute('aria-expanded','false')});w.querySelectorAll('.cast-note p').forEach(function(p){p.hidden=true});if(!o){this.setAttribute('aria-expanded','true');document.getElementById('cast1-2').hidden=false}"><img src="images/5-2_인물_마르크스.webp" alt="카를 마르크스 초상" loading="lazy"><b>카를 마르크스</b><span>1818~1883</span></button></div><div class="cast-note"><p id="cast1-0" hidden><b>애덤 스미스</b> — 영국의 경제학자. 1776년에 낸 책에서, 정부가 끼어들지 않으면 시장이 알아서 생산과 값을 맞춘다고 보았다. 공장 문제가 커지기 전이었다.</p><p id="cast1-1" hidden><b>로버트 오언</b> — 영국의 공장주. 자기 공장 마을에서 노동 시간을 줄이고 아이들을 학교에 보내며, 서로 돕는 공동체를 만들려 했다.</p><p id="cast1-2" hidden><b>카를 마르크스</b> — 독일에서 태어나 런던에서 『자본론』을 쓴 사상가. 노동자들이 힘을 모아 자본가를 무너뜨려야 한다고 보았다. 그런 혁명은 공업이 충분히 자란 나라에서 먼저 일어난다고 내다봤지만, 그의 생각을 따른 혁명이 처음 성공한 곳은 공업이 뒤처진 러시아(1917)였다.</p></div></div>
+<style>.ws-cast{margin:12px 0 18px;padding:10px 12px 8px;border-radius:14px;background:#f6f3ec;border:1px solid #e3dccb}.ws-cast .cast-head{font-size:.84em;font-weight:700;color:#6b5a36;margin:0 0 8px;letter-spacing:.02em}.ws-cast .cast-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px 4px}.ws-cast .cast-p{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:4px 2px 6px;font:inherit;color:inherit;cursor:pointer;border-radius:10px;text-align:center;word-break:keep-all}.ws-cast .cast-p img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid #fff;box-shadow:0 0 0 1.5px #c9b98f;margin-bottom:2px}.ws-cast .cast-p b{font-size:.84em;line-height:1.25}.ws-cast .cast-p span{font-size:.74em;color:#6a6253;line-height:1.25}.ws-cast .cast-p[aria-expanded="true"]{background:#fff}.ws-cast .cast-p[aria-expanded="true"] img{box-shadow:0 0 0 3px #886320}.ws-cast .cast-note p{margin:6px 2px 2px;font-size:.88em;line-height:1.55;background:#fff;border-radius:10px;padding:8px 10px;border:1px solid #e3dccb}.ws-cast .cast-note p[hidden]{display:none}.ws-cast .cast-src{font-size:.72em;color:#857c69;margin-top:4px}@media (max-width:640px){.ws-cast .cast-row{grid-template-columns:repeat(var(--n,4),1fr)}.ws-cast .cast-p img{width:56px;height:56px}}@media print{.ws-cast .cast-note p[hidden]{display:block}}</style><div class="ws-cast" role="group" aria-label="같은 공장을 보고 한 세 가지 생각 — 얼굴을 누르면 한 줄 소개"><div class="cast-head">같은 공장을 보고 한 세 가지 생각 — 얼굴을 누르면 한 줄 소개</div><div class="cast-row" style="--n:3"><button type="button" class="cast-p" aria-expanded="false" aria-controls="cast1-0" onclick="var w=this.closest('.ws-cast'),o=this.getAttribute('aria-expanded')==='true';w.querySelectorAll('.cast-p').forEach(function(b){b.setAttribute('aria-expanded','false')});w.querySelectorAll('.cast-note p').forEach(function(p){p.hidden=true});if(!o){this.setAttribute('aria-expanded','true');document.getElementById('cast1-0').hidden=false}"><img src="images/5-2_인물_스미스.webp" alt="애덤 스미스 초상" loading="lazy"><b>애덤 스미스</b><span>1723~1790</span></button><button type="button" class="cast-p" aria-expanded="false" aria-controls="cast1-1" onclick="var w=this.closest('.ws-cast'),o=this.getAttribute('aria-expanded')==='true';w.querySelectorAll('.cast-p').forEach(function(b){b.setAttribute('aria-expanded','false')});w.querySelectorAll('.cast-note p').forEach(function(p){p.hidden=true});if(!o){this.setAttribute('aria-expanded','true');document.getElementById('cast1-1').hidden=false}"><img src="images/5-2_인물_오언.webp" alt="로버트 오언 초상" loading="lazy"><b>로버트 오언</b><span>1771~1858</span></button><button type="button" class="cast-p" aria-expanded="false" aria-controls="cast1-2" onclick="var w=this.closest('.ws-cast'),o=this.getAttribute('aria-expanded')==='true';w.querySelectorAll('.cast-p').forEach(function(b){b.setAttribute('aria-expanded','false')});w.querySelectorAll('.cast-note p').forEach(function(p){p.hidden=true});if(!o){this.setAttribute('aria-expanded','true');document.getElementById('cast1-2').hidden=false}"><img src="images/5-2_인물_마르크스.webp" alt="카를 마르크스 초상" loading="lazy"><b>카를 마르크스</b><span>1818~1883</span></button></div><div class="cast-note"><p id="cast1-0" hidden><b>애덤 스미스</b> — 영국의 경제학자. 1776년에 낸 책에서, 정부가 끼어들지 않으면 시장이 알아서 생산과 값을 맞춘다고 보았다. 공장 문제가 커지기 전이었다.</p><p id="cast1-1" hidden><b>로버트 오언</b> — 영국의 공장주. 자기 공장 마을에서 노동 시간을 줄이고 아이들을 학교에 보내며, 서로 돕는 공동체를 만들려 했다.</p><p id="cast1-2" hidden><b>카를 마르크스</b> — 독일에서 태어나 런던에서 『자본론』을 쓴 사상가. 노동자들이 힘을 모아 자본가를 무너뜨려야 한다고 보았다. 그런 혁명은 공업이 충분히 자란 나라에서 먼저 일어난다고 내다봤지만, 그의 생각을 따른 혁명이 처음 성공한 곳은 공업이 뒤처진 러시아(1917)였다.</p></div></div>
 <br>
 <style>/* :::정리표 [제목] … 마크다운 표 … ::: — 2026-11-16 천대현 5-1 «세 혁명 표를 공적인 용어로, 정리표 형식과 양식에 맞게».
    이 블록을 쓴 차시에만 실린다. 첫 줄 = 항목 머리(남색 띠), 첫 칸 = 구분 칸(옅은 남색). 표 처리·빈칸 칸·표 번호는 평소 표와 같다. */
