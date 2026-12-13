@@ -93,6 +93,8 @@ blockquote.v2-task strong,blockquote.v2-key strong,.ws-tb strong{background:none
 @media (max-width:980px){.v2-rail{top:var(--cbh,52px)!important;z-index:90}}
 @media (max-width:640px){.container>.control-bar{flex-direction:row!important;justify-content:space-between!important;text-align:left!important}.control-bar .score{text-align:left!important}.control-bar .btn{margin:0!important}}
 @media (max-width:640px){.control-bar .score{white-space:normal!important;flex:1 1 auto;min-width:0;line-height:1.35}.control-bar>div:last-child{flex:none}.control-bar .btn{padding:6px 7px!important}}
+/* 12/13 폰 390: 단추가 많으면 점수가 좁은 틈에 끼어 일곱 줄로 늘어났다 → 점수 한 줄 + 단추 한 줄 */
+@media (max-width:640px){.container>.control-bar{flex-wrap:wrap!important;row-gap:4px}.control-bar .score{flex:1 1 100%!important;white-space:nowrap!important}.control-bar>div:last-child{flex:1 1 100%;justify-content:flex-end}}
 .v2-sec{scroll-margin-top:84px}@media (max-width:980px){.v2-sec{scroll-margin-top:120px}}
 
 /* 10/28 천대현: 오늘의 길 접기·펴기 + 왼쪽/위 고르기 */
