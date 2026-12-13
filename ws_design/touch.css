@@ -9,8 +9,8 @@
   /* 저장·채점 줄(v2.css .control-bar .btn min-height:32px)과 홀로그램 지도 단추는 뒤에 오는 규칙이 이겨서 !important로 올린다 */
   .control-bar .btn,.control-bar button,.hg-modes button{min-height:44px!important}
   .hg-zoom button{min-width:44px!important;min-height:44px!important}
-  /* 역사 확인(12/13): 맨 위 길잡이 막대(.v2-rail, 폰에선 html에 v2-top 없이 위로 붙는다)의 접기 단추가 44px로 커지면 고정 막대가 높아져 표지 제목 첫 줄을 가린다 → 그 막대 안은 예외 */
-  .v2-rail .v2-fold{min-height:0}
-  /* 채점 줄이 44px로 12px 높아지면 길잡이 막대가 붙는 자리(top:var(--cbh))도 12px 내려와 표지 제목 첫 줄을 가린다 → 막대 아래 여백을 14→26px */
-  .v2-rail{margin-bottom:26px!important}
+  /* 역사 확인(12/13): 맨 위 길잡이 막대(.v2-rail, 폰에선 위로 붙는다)는 칩·접기 단추가 44px(+8)이고, 채점 줄도 44px(+12)라
+     막대가 붙는 자리(top:var(--cbh))가 내려온다 → 표지 제목 첫 줄을 가리지 않게 막대 아래 여백을 14→34px */
+  .v2-rail a,.v2-rail .v2-fold{min-height:44px}
+  .v2-rail{margin-bottom:34px!important}
 }
