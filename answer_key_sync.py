@@ -68,16 +68,19 @@ for src in SRCS:  # 🔴 앞의 것이 정본 — 같은 이름이면 뒤(~/work
                 if os.path.exists(q):
                     imgs.add((q, m))
 
-print(f"정답편 {len(files)}편 · 이미지 {len(imgs)}개 → {DST}")
+HEAD = f"정답편 {len(files)}편 · 이미지 {len(imgs)}개 → {DST}"
 if DRY:
+    print(HEAD)
     sys.exit(0)
 
 # 원본이 지난번과 같으면 바로 끝낸다 — 30초 주기 자동 실행이 매번 iCloud를 건드리지 않게.
 sig = "\n".join(f"{n}|{os.path.getmtime(p)}|{os.path.getsize(p)}" for p, n, _ in files)
 sig_path = os.path.join(CACHE, "sig")
 if not FORCE and os.path.exists(sig_path) and open(sig_path).read() == sig:
-    print("변화 없음")
+    if sys.stdout.isatty():   # 30초 주기 자동 실행은 로그에 아무것도 안 쓴다(12/21 로그 39MB·47만 줄, 시스템 무게 재기)
+        print(HEAD); print("변화 없음")
     sys.exit(0)
+print(HEAD)
 
 os.makedirs(DST, exist_ok=True)
 changed = sum(put(p, os.path.join(DST, name)) for p, name, _ in files)
