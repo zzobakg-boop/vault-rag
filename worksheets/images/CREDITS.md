@@ -1475,7 +1475,7 @@ Google Gemini 이미지 모델(gemini-3-pro-image-preview)로 인물만 생성�
 | 3-3-4_해체전후.png | 사진 Nyh · CC BY-SA 2.0 |
 | 3-3-4_돈의역사.png | 근거: Grierson & Blackburn 1986 · Bolton 2012(은화 수는 두 추정치의 범위) · Lopez 1951 · Dumbarton Oaks 주화 목록 |
 | 3-3-4_농노지도_v2.png | 해안선·강·지형 음영: Natural Earth(퍼블릭 도메인) · 근거: Blum 1957 등 |
-| 3-3-4_플랑드르_v3.png · 3-3-3_방아쇠둘_v2.png · 3-3-3_누가갔나_v3.webp | 당시 경계: historical-basemaps(GPL-3.0, 개념도 정밀도) · 해안선·강·지형 음영: Natural Earth(퍼블릭 도메인) |
+| 3-3-4_플랑드르_v3.png · 3-3-3_방아쇠둘_v3.webp · 3-3-3_누가갔나_v3.webp | 당시 경계: historical-basemaps(GPL-3.0, 개념도 정밀도) · 해안선·강·지형 음영: Natural Earth(퍼블릭 도메인) |
 | 3-3-2_두번의이동_v2.png · 3-3-2_프랑크뿌리_v2.png · 3-3-3_열린길_v2.png · 5-1-3_나폴레옹의유럽_v2.png · 5-1-3_밖에서누르니_v2.png · 7-1-1_두동맹지도.png | 해안선·강·지형 음영: Natural Earth(퍼블릭 도메인) (7-1-1 회원국: NATO·바르샤바 조약 원문) |
 | 5-1-4_조각에서하나로.png · 5-2-2_아프리카분할.png · 6-1-1_두편두전선.png | 경계: historical-basemaps(GPL-3.0, 개념도 정밀도) · 해안선·지형 음영: Natural Earth(퍼블릭 도메인) |
 | 5-2-2_곧은국경.png | 나라 모양: Natural Earth 1:1천만(퍼블릭 도메인) |
