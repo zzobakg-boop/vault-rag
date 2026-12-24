@@ -1370,8 +1370,10 @@ def build_html_from_blank(blank_file, answers, ox_answers, answer_file, teacher=
         #   화면에 없어 무엇 대비인지 알 수 없고, 기준을 달러 쪽으로 바꾸면 값이 달라진다
         #   (달러 9.1% 하락 vs 원화 10% 상승). 교과서도 %로 재지 않는다.
         #   대신 '1,000원으로 살 수 있는 달러'로 쓴다 — 그게 돈의 가치의 정의이고 기준이 문구에 있다.
-        if stripped == ':::시소':
+        #   2026-12-24 ':::시소 결론숨김' (opt-in) — 움직이기 전에 «환율이 오를수록 줄어든다»가 답을 말하지 않게 그 문장을 뺀다. 안 쓰면 출력 그대로.
+        if stripped in (':::시소', ':::시소 결론숨김'):
             sid = f'ss{len(html_parts)}'
+            _ss_end = '' if stripped.endswith('결론숨김') else ' 환율이 오를수록 줄어든다.'
             html_parts.append(f'''<div class="ws-seesaw" id="{sid}">
   <div class="ws-seesaw-head">환율을 직접 움직여 보자 — 둘이 같이 올라가는 일이 있는지</div>
   <input class="ws-seesaw-range" type="range" min="1000" max="1500" step="10" value="1100"
@@ -1382,7 +1384,7 @@ def build_html_from_blank(blank_file, answers, ox_answers, answer_file, teacher=
     <div class="ws-seesaw-chip ws-l"><b>환율</b><span class="v">1,100원</span></div>
     <div class="ws-seesaw-chip ws-r"><b>1,000원으로</b><span class="v">$0.91</span></div>
   </div>
-  <div class="ws-seesaw-note">원화 가치 = <b>1,000원으로 살 수 있는 달러</b>. 환율이 오를수록 줄어든다.</div>
+  <div class="ws-seesaw-note">원화 가치 = <b>1,000원으로 살 수 있는 달러</b>.{_ss_end}</div>
   <div class="ws-seesaw-out">100달러짜리 굿즈 = <b>110,000원</b></div>
 </div>
 <script>(function(){{
