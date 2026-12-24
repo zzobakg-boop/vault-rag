@@ -1324,7 +1324,7 @@ Google Gemini 이미지 모델(gemini-3-pro-image-preview)로 인물만 생성�
 | 2-2-2_지형.jpg | Wikimedia · CC0 |
 | 2-2-2_아크로폴리스_실경.jpg | 그리스 아테네 · Wikimedia CC BY-SA 3.0 |
 | 2-2-2_아크로폴리스_복원화.jpg | 레오 폰 클렌체, 1846 · Public Domain |
-| 2-2-2_팔랑크스.jpg | 고대 그리스 흑색상 암포라, 메트로폴리탄 미술관 · Public Domain |
+| 2-2-2_키지항아리.jpg | 키지 화가, 기원전 650년 무렵, 로마 빌라 줄리아 국립 에트루리아 박물관 · Wikimedia Commons 'Chigi vase detail.jpg' · Public Domain |
 | 2-2-2_도편.jpg | 아테네 고대 아고라 박물관 · Public Domain |
 | 2-2-2_디스코볼로스.jpg | 글립토테크 뮌헨의 청동 복원품(로마 시대 대리석 복제본을 바탕으로 원작을 되살림) · CC BY 2.5 |
 
@@ -1467,7 +1467,7 @@ Google Gemini 이미지 모델(gemini-3-pro-image-preview)로 인물만 생성�
 |---|---|
 | 3-1-2 영상 셋(대운하·율령·당 문화) | 개념 일러스트 · AI 생성(시대 고증·특정 실재 장소 아님) |
 | 3-3-1_장원배치.png | 오른쪽 아래 사진: Simon Tomson, geograph.org.uk · CC BY-SA 2.0 |
-| 3-3-1_장원배치도_실물.png | William R. Shepherd, Historical Atlas (New York, 1923) · 퍼블릭 도메인 |
+| 3-3-1_장원배치도_본보기.webp | William R. Shepherd, Historical Atlas (New York, 1923) · 퍼블릭 도메인 |
 | 3-3-4_흑사병매장_투르네.jpg | 질 리 뮈지스 『연대기』 필사본 삽화(14세기 중엽) · 벨기에 왕립도서관 · 퍼블릭 도메인 |
 | 3-3-4_죽음의춤.jpg | 미하엘 볼게무트, 『뉘른베르크 연대기』(1493) 목판화 · 퍼블릭 도메인 |
 | 3-3-4_중세교역로_v2.png | 길: Lampman «Late medieval trade routes»(퍼블릭 도메인)를 줄여 한국어로 다시 그림 · 해안선·강·지형 음영: Natural Earth(퍼블릭 도메인) |
@@ -1475,7 +1475,7 @@ Google Gemini 이미지 모델(gemini-3-pro-image-preview)로 인물만 생성�
 | 3-3-4_해체전후.png | 사진 Nyh · CC BY-SA 2.0 |
 | 3-3-4_돈의역사.png | 근거: Grierson & Blackburn 1986 · Bolton 2012(은화 수는 두 추정치의 범위) · Lopez 1951 · Dumbarton Oaks 주화 목록 |
 | 3-3-4_농노지도_v2.png | 해안선·강·지형 음영: Natural Earth(퍼블릭 도메인) · 근거: Blum 1957 등 |
-| 3-3-4_플랑드르_v3.png · 3-3-3_방아쇠둘_v2.png · 3-3-3_누가갔나_v2.png | 당시 경계: historical-basemaps(GPL-3.0, 개념도 정밀도) · 해안선·강·지형 음영: Natural Earth(퍼블릭 도메인) |
+| 3-3-4_플랑드르_v3.png · 3-3-3_방아쇠둘_v2.png · 3-3-3_누가갔나_v3.webp | 당시 경계: historical-basemaps(GPL-3.0, 개념도 정밀도) · 해안선·강·지형 음영: Natural Earth(퍼블릭 도메인) |
 | 3-3-2_두번의이동_v2.png · 3-3-2_프랑크뿌리_v2.png · 3-3-3_열린길_v2.png · 5-1-3_나폴레옹의유럽_v2.png · 5-1-3_밖에서누르니_v2.png · 7-1-1_두동맹지도.png | 해안선·강·지형 음영: Natural Earth(퍼블릭 도메인) (7-1-1 회원국: NATO·바르샤바 조약 원문) |
 | 5-1-4_조각에서하나로.png · 5-2-2_아프리카분할.png · 6-1-1_두편두전선.png | 경계: historical-basemaps(GPL-3.0, 개념도 정밀도) · 해안선·지형 음영: Natural Earth(퍼블릭 도메인) |
 | 5-2-2_곧은국경.png | 나라 모양: Natural Earth 1:1천만(퍼블릭 도메인) |
