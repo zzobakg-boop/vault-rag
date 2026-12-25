@@ -68,9 +68,12 @@ $('table',C).forEach(function(t){
 
 /* 4. h2마다 묶기 */
 var kids=[].slice.call(C.children),secs=[],pre=[],cur=null;
+var when=null,WH=[];
 kids.forEach(function(el){
-  if(el.tagName==='H2'){cur=mk('section','v2-sec');C.insertBefore(cur,el);secs.push(cur)}
-  else if(el.matches('section.ws-do')){el.classList.add('v2-sec');secs.push(el);cur=null;return}
+  /* '2교시' 제목은 앞쪽 끝이 아니라 다음 쪽 맨 위에 */
+  if(el.tagName==='H1'&&/\d교시/.test(el.textContent)){when=el;el.remove();return}
+  if(el.tagName==='H2'){cur=mk('section','v2-sec');C.insertBefore(cur,el);secs.push(cur);if(when){WH.push([when,cur]);when=null}}
+  else if(el.matches('section.ws-do')){el.classList.add('v2-sec');secs.push(el);cur=null;if(when){WH.push([when,el]);when=null}return}
   if(cur){if(el.tagName!=='BR')cur.appendChild(el)}
   else if(!el.matches('.hero-section,.control-bar,.student-info,br,style,script'))pre.push(el);
 });
@@ -239,4 +242,5 @@ addEventListener('load',function(){late();$('textarea').forEach(grow)});
 addEventListener('beforeprint',function(){$('.ws-fold',C).forEach(function(d){d.open=true})});
 ['si-cls','si-num'].forEach(function(i){var e=D.getElementById(i);if(e)e.addEventListener('change',function(){setTimeout(function(){tally();$('textarea').forEach(grow)},50)})});
 window.WSV3={go:go,pages:pages,mode:mode};
+WH.forEach(function(w){var h=w[1].querySelector('h2'),k=h&&h.previousElementSibling,b=mk('p','v3-when'),m=w[0].textContent.replace(EMO,'').match(/^(\d교시)\s*[—–:]?\s*([\s\S]*)$/);if(!h||!m)return;b.appendChild(mk('b',null,m[1]));if(m[2])b.appendChild(D.createTextNode(m[2]));h.parentNode.insertBefore(b,k&&k.matches('.v2-kicker')?k:h)});
 })();

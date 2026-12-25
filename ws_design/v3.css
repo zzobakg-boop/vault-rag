@@ -247,3 +247,6 @@ textarea.v3-ta:focus,textarea.essay-input:focus{border-color:var(--c)!important;
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{.container>.v3-bar{display:none!important}.v2-kicker,.v2-sec h2,.v2-sec h3,blockquote.v2-task{break-after:avoid}figure,.ws-tb,.v3-ev,blockquote.v2-voice{break-inside:avoid}body{background:#fff!important;padding:0!important}.container{display:block}.v3-pg{display:block!important}.v3-toc,.v3-nav,.v3-bar,.v3-fin,.v3-toast{display:none!important}.v2-sec{box-shadow:none;padding:14px 0;break-inside:auto}.v3-title{font-size:1.8rem}}
 #ws-restore-hint{margin-left:52px!important;margin-right:52px!important}@media(max-width:640px){#ws-restore-hint{margin-left:30px!important;margin-right:20px!important}.hero-section>.hero-image,.hero-plate .hero-image{max-height:210px}}
+
+/* 교시가 바뀌는 자리 */
+.v3-when{display:flex;gap:12px;align-items:baseline;margin:0 0 22px!important;padding:0 0 14px;border-bottom:2px solid var(--line);font-size:1rem!important;color:var(--soft);font-weight:650}.v3-when b{flex:none;background:var(--c);color:#fff;border-radius:6px;padding:3px 11px;font-size:.95rem}
