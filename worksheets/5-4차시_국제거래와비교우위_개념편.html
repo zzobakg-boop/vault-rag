@@ -1362,6 +1362,21 @@ function cmpStep(id,d){
   cmpGo(id, (+(g.dataset.cur||0)) + d);
 }
 function norm(s){return (s||'').replace(/\s+/g,'').replace(/[·,.()（）\[\]]/g,'').toLowerCase();}
+function okAns(A,U){
+  // 맞음 규칙(2026-12-25): 앞말을 떼어 뜻이 달라진 답(신도시→도시)과 숫자가 다른 답(22,000→2,200)은 틀림
+  const a=norm(A),u=norm(U); if(!u) return false; if(u===a) return true;
+  const p=(A||'').match(/^(.+?)\s*[(（]([^)）]+)[)）]\s*$/);
+  if(p&&(u===norm(p[1])||u===norm(p[2]))) return true;
+  const d=s=>(s.match(/[0-9]+/g)||[]).join('|'), da=d(a), du=d(u);
+  if(du&&du!==da) return false;
+  if(u.length<a.length*0.6) return false;
+  if(/^[0-9]+$/.test(a)) return false;
+  if(a.startsWith(u)) return true;
+  if(da&&!du) return false;
+  const w=(A||'').trim().split(/\s+/);
+  for(let i=1;i<w.length;i++) if(norm(w.slice(i).join(' ')).startsWith(u)) return true;
+  return false;
+}
 window.HERO_LOCK = true;
 function check(){
   window.HERO_LOCK = false; var _hn = document.getElementById('hero-lock-note'); if (_hn) _hn.hidden = true;
@@ -1371,7 +1386,7 @@ function check(){
     if(!u){el.classList.remove('correct','wrong');return;}
     // ⭐ 5/27 fix: no-score(활동·코드블록) input은 채점 시각 표시 제외
     if(el.classList.contains('no-score')){el.classList.remove('correct','wrong');return;}
-    const isCorrect=u===a||a.includes(u)&&u.length>=a.length*0.6;
+    const isCorrect=okAns(el.dataset.answer,el.value);
     if(isCorrect){
       el.classList.add('correct');el.classList.remove('wrong');
       bc++;
