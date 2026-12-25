@@ -82,6 +82,41 @@ footer.published {
   text-align: center; color: #999; font-size: 0.82em;
 }
 </style>
+<style id="ws-phone-css">/* 2026-12-25 공개 학습지 203장을 폰 폭 390으로 재어 나온 것 넷(천대현 12/25 "질과 겉모습을 함께 올리자").
+   ① 낱말 카드 뒷면 글자가 9~11px → 14~16px, 카드도 그만큼 크게 ② 빈칸이 낮고(24px) 글자가 16px보다 작아
+   아이폰·아이패드가 누를 때마다 확대 → 16px·34px ③ 표지가 2px 넘쳐 좌우로 흔들림 → 자름. 컴퓨터 화면은 그대로. */
+body{overflow-x:clip}
+@media (pointer:coarse),(max-width:640px){
+  input,textarea,select,.blank-input,.activity-input{font-size:16px!important}
+  .blank-input{min-height:34px;padding-block:4px}
+  .pk-b{min-height:44px}
+}
+@media (max-width:640px){
+  .container{overflow-x:clip}
+  .blank-input{padding-inline:3px;letter-spacing:-.03em;max-width:100%}
+  /* 네 칸 넘는 표 안 빈칸은 눌려서 글이 안 보인다 → 그 표만 옆으로 밀게 하고 빈칸은 다섯 글자 폭을 지킨다 */
+  table:has(tr>:nth-child(4)):has(.blank-input){display:block;overflow-x:auto}
+  td .blank-input{min-width:88px}
+  .ws-vcd-track>.ws-vcard{flex-basis:min(272px,80%);width:min(272px,80%);height:350px}
+  .ws-vcd-track>.ws-vcard .vcd-f img,.ws-vcd-track>.ws-vcard .vcd-noimg{height:188px}
+  .vcd-b{gap:8px}
+  .vcd-turn,.vcd-subtag{font-size:13px!important}
+  .vcd-bko{font-size:18px}
+  .vcd-split{font-size:14px}.vcd-mean{font-size:16px;line-height:1.5}
+  .vcd-sent{font-size:15px;line-height:1.55;font-style:normal}
+  .vcd-fam{font-size:14px;line-height:1.55}
+  .ws-vsub-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .ws-vsubcard{height:330px}
+  .ws-vsubcard .vcd-b>.vcd-fam{font-size:14px}
+  .ws-vcd-nav button{min-width:52px;min-height:44px}.vcd-count{font-size:15px}
+  blockquote.v2-voice .v2-who,.ws-read .ws-read-tag,.vid-badge{font-size:13px}
+  /* ④ 늘 붙어 있는 채점 막대가 화면의 5분의 1(165px)을 가렸다 → 점수 한 줄, 단추 한 줄 */
+  .control-bar,.container>.control-bar{flex-flow:column nowrap!important;align-items:stretch!important;gap:3px!important;padding:5px 10px!important}
+  .control-bar .score{flex:none!important;margin:0!important;font-size:13px!important;line-height:1.4!important;white-space:nowrap!important;text-align:center!important;overflow-x:auto;scrollbar-width:none}
+  .control-bar>div:last-child:not(.score){display:flex!important;flex:none!important;gap:6px;width:100%}
+  .control-bar .btn,.control-bar button{flex:1 1 auto!important;margin:0!important;padding:0 8px!important;font-size:14px!important;min-height:44px!important;white-space:nowrap!important}
+}
+</style>
 </head>
 <body>
 <div class="container">
@@ -199,7 +234,7 @@ footer.published {
 </code></pre>
 <blockquote class="info">
 <p>⭐ <strong>핵심 명제</strong>: 그리스 민주정이라는 정치적 혁신은 <em>알파벳 완성</em>이라는 문자 혁신과 떼어놓고 설명할 수 없다. 24자라는 진입장벽 낮은 도구가 <em>모든 시민이 정치 참여 자격을 갖춘 사회</em>를 가능케 했다.</p>
-<p>(영상 사료 보충: 인문학이랑 「고대 서아시아 역사 통합본」 페니키아 챕터 + NotebookLM query 답변 (2026-05-05) — [[2026-05-05 고대 서아시아 통합본 (인문학이랑)]])</p>
+<p>(영상 사료 보충: 인문학이랑 「고대 서아시아 역사 통합본」 페니키아 챕터 + NotebookLM query 답변 (2026-05-05) — 2026-05-05 고대 서아시아 통합본 (인문학이랑))</p>
 <p>⚠️ <strong>오해 방지</strong>: &ldquo;그리스가 이집트·메소포타미아의 단순 복제판&rdquo;은 아니다. 흡수한 재료를 <strong>자기 조건(산악 지형·해안 폴리스·시민 공동체)</strong>에 맞게 재창조한 것이 그리스 문명의 본질이다.</p>
 </blockquote>
 <hr />
@@ -674,7 +709,7 @@ footer.published {
 <blockquote>
 <p><strong>페르시아 제국 인구 규모</strong>: 영상에서 <em>&ldquo;단일 국가로서 당시 세계 인구 1/3이 거주했다&rdquo;</em> 고 언급할 정도의 거대 제국. 이 제국과 맞붙은 그리스는 아테네·스파르타 합쳐도 인구 차이 수십 배. (영상 사료: 인문학이랑, 아케메네스 페르시아 챕터)</p>
 <p>💡 <strong>세계사적 의미</strong>: 다리우스의 이 거버넌스는 <strong>로마 제국이 차용</strong>한다. 로마의 속주제·도로망·표준 통화는 모두 페르시아 모델의 후예. <em>그리스가 정치 이념(민주정)을 남겼다면, 페르시아는 통치 시스템(거버넌스)을 남겼다.</em> 두 유산은 갈등이 아닌 보완 관계로 후대에 전해졌다.</p>
-<p>(영상 사료 보충: 인문학이랑 「고대 서아시아 역사 통합본」, 아케메네스 페르시아 챕터 — [[2026-05-05 고대 서아시아 통합본 (인문학이랑)]])</p>
+<p>(영상 사료 보충: 인문학이랑 「고대 서아시아 역사 통합본」, 아케메네스 페르시아 챕터 — 2026-05-05 고대 서아시아 통합본 (인문학이랑))</p>
 </blockquote>
 <hr />
 <h2 id="q7-그리스-문화는-왜-ldquo-인간-중심-rdquo-이라-불리는가">[Q7] 그리스 문화는 왜 &ldquo;인간 중심&rdquo;이라 불리는가?</h2>
@@ -818,10 +853,10 @@ footer.published {
 <hr />
 <h2 id="관련-노트">🔗 관련 노트</h2>
 <ul>
-<li>[[2-2-2 고대지중해민주정 개념편|2-2-2 개념편 (빈칸)]]</li>
-<li>[[2-2-2 고대지중해민주정 개념편_정답|2-2-2 개념편 정답]]</li>
-<li>[[2 고대서아시아와지중해세계 개념편 정답|중단원2 전체 개념편]]</li>
-<li>[[아테네 vs 스파르타|wiki: 아테네 vs 스파르타]]</li>
+<li>2-2-2 개념편 (빈칸)</li>
+<li>2-2-2 개념편 정답</li>
+<li>중단원2 전체 개념편</li>
+<li>wiki: 아테네 vs 스파르타</li>
 </ul>
 <h3 id="외부-자료원-위성볼트">외부 자료원 (위성볼트)</h3>
 <ul>
@@ -885,5 +920,13 @@ footer.published {
     📚 자료편 블로그 (curriculum-designer/blog_publish.py) · 학생 눈높이 10차원 매트릭스 적용
   </footer>
 </div>
+<script id="ws-blank-label">/* 2026-12-25 ① 빈칸에 이름(화면 읽어 주는 기능이 "빈칸 3"이라고 읽게, 답은 넣지 않는다) ② 쓴 글이 칸보다 길면 칸이 넓어진다 */
+document.querySelectorAll('.blank-input').forEach(function(e){
+  var n=/^\d+$/.test(e.dataset.id||'')&&!e.classList.contains('no-score')?e.dataset.id:'',w=e.style.width;
+  if(!e.getAttribute('aria-label')&&!e.title)e.setAttribute('aria-label',n?'빈칸 '+n:'활동 칸');
+  var f=function(){if(e.tagName!=='INPUT')return;e.style.transition='none';e.style.width=w;if(e.scrollWidth>e.clientWidth+1)e.style.width=(e.scrollWidth+10)+'px'};
+  e.addEventListener('input',f);e.addEventListener('blur',f);
+});
+</script>
 </body>
 </html>

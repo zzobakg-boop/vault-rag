@@ -4747,10 +4747,12 @@ function cmpStep(id,d){{
   const g=document.getElementById(id); if(!g) return;
   cmpGo(id, (+(g.dataset.cur||0)) + d);
 }}
-function norm(s){{return (s||'').replace(/\\s+/g,'').replace(/[·,.()（）\\[\\]]/g,'').toLowerCase();}}
-function okAns(A,U){{
+function norm(s){{return (s||'').replace(/\\s+/g,'').replace(/[·ㆍ・‧,.()（）\\[\\]\\-–]/g,'').toLowerCase();}}
+function okAns(A,U,others){{
   // 맞음 규칙(2026-12-25): 앞말을 떼어 뜻이 달라진 답(신도시→도시)과 숫자가 다른 답(22,000→2,200)은 틀림
   const a=norm(A),u=norm(U); if(!u) return false; if(u===a) return true;
+  const kn=a.replace(/^(1[0-2]|[1-9])(?=[가-힣])/,m=>['','일','이','삼','사','오','육','칠','팔','구','십','십일','십이'][+m]); if(kn!==a&&u===kn) return true;   // 3국 동맹 = 삼국 동맹
+  if(others&&others.has(u)) return false;   // 같은 장 다른 빈칸의 답이면 이 칸에서는 틀림(수요량 ← 수요)
   const p=(A||'').match(/^(.+?)\\s*[(（]([^)）]+)[)）]\\s*$/);
   if(p&&(u===norm(p[1])||u===norm(p[2]))) return true;
   const d=s=>(s.match(/[0-9]+/g)||[]).join('|'), da=d(a), du=d(u);
@@ -4766,13 +4768,13 @@ function okAns(A,U){{
 window.HERO_LOCK = {hero_lock};
 function check(){{
   window.HERO_LOCK = false; var _hn = document.getElementById('hero-lock-note'); if (_hn) _hn.hidden = true;
-  let bc=0, oxc=0;
+  let bc=0, oxc=0; const answers=new Set([...document.querySelectorAll('.blank-input:not(.no-score)')].map(e=>norm(e.dataset.answer)));
   document.querySelectorAll('.blank-input').forEach(el=>{{
     const a=norm(el.dataset.answer), u=norm(el.value);
     if(!u){{el.classList.remove('correct','wrong');return;}}
     // ⭐ 5/27 fix: no-score(활동·코드블록) input은 채점 시각 표시 제외
     if(el.classList.contains('no-score')){{el.classList.remove('correct','wrong');return;}}
-    const isCorrect=okAns(el.dataset.answer,el.value);
+    const isCorrect=okAns(el.dataset.answer,el.value,answers);
     if(isCorrect){{
       el.classList.add('correct');el.classList.remove('wrong');
       bc++;
@@ -5348,6 +5350,11 @@ def main():
         # 2026-12-13 디자인 지시 — 단추·입력이 있는 판(수업용·복습용·정답편)에 ws_design/touch.css. 손가락 화면에서만 누를 곳 44px.
         if '<button' in h:
             h = h.replace('</head>', '<style id="ws-touch-css">' + open(os.path.join(_dd, 'touch.css'), encoding='utf-8').read() + '</style>\n</head>', 1)
+        # 2026-12-25 폰 읽기: 낱말 카드 글자·빈칸 크기·표지 흔들림(phone.css), 빈칸 이름(blank_label.js)
+        h = h.replace('</head>', '<style id="ws-phone-css">' + open(os.path.join(_dd, 'phone.css'), encoding='utf-8').read() + '</style>\n</head>', 1)
+        if 'blank-input' in h:
+            i = h.rfind('</body>')
+            h = h[:i] + '<script id="ws-blank-label">' + open(os.path.join(_dd, 'blank_label.js'), encoding='utf-8').read() + '</script>\n' + h[i:]
         if not _design:
             return h
         _css = open(os.path.join(_dd, _design + '.css'), encoding='utf-8').read()

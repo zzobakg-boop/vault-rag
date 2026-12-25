@@ -1067,6 +1067,58 @@ table:has(.ox-group) td:first-child { width: 46px; text-align: center; color: #6
 .control-bar .btn.btn-reset{background:#fff;color:#d93025;border:1px solid #f3b6b0;margin-right:14px!important}
 .control-bar .btn.btn-reset:hover{background:#fff4f3}
 </style>
+<style id="ws-touch-css">/* 2026-12-13 디자인 지시(시스템 [지시]·천대현 «디자인 전문가 도구로 다듬기») — 손가락 화면에서만 누를 곳 44px.
+   @media (pointer:coarse) 안이라 컴퓨터(마우스) 화면 모양은 그대로다. 색·글꼴은 건드리지 않는다.
+   문장 속 낱말 단추(.lm-n)·빈칸(.blank-input)은 넣지 않는다 — 줄 간격이 벌어지고, 글 속 누를 곳은 WCAG 2.5.8 예외다. */
+@media (pointer:coarse){
+  .pk-b,.btn,.wt-chip,.wt-pick,.hero-keyword,.v2-fold,.hg-zin,
+  .container select,.activity-input{min-height:44px}
+  .pk-prev,.pk-next,.vcd-prev,.vcd-next,.hg-zin{min-width:44px;min-height:44px}
+  .wt-chip,.hero-keyword{display:inline-flex;align-items:center}
+  /* 저장·채점 줄(v2.css .control-bar .btn min-height:32px)과 홀로그램 지도 단추는 뒤에 오는 규칙이 이겨서 !important로 올린다 */
+  .control-bar .btn,.control-bar button,.hg-modes button{min-height:44px!important}
+  .hg-zoom button{min-width:44px!important;min-height:44px!important}
+  /* 역사 확인(12/13): 맨 위 길잡이 막대(.v2-rail, 폰에선 위로 붙는다)는 칩·접기 단추가 44px(+8)이고, 채점 줄도 44px(+12)라
+     막대가 붙는 자리(top:var(--cbh))가 내려온다 → 표지 제목 첫 줄을 가리지 않게 막대 아래 여백을 14→34px */
+  .v2-rail a,.v2-rail .v2-fold{min-height:44px}
+  .v2-rail{margin-bottom:34px!important}
+}
+</style>
+<style id="ws-phone-css">/* 2026-12-25 공개 학습지 203장을 폰 폭 390으로 재어 나온 것 넷(천대현 12/25 "질과 겉모습을 함께 올리자").
+   ① 낱말 카드 뒷면 글자가 9~11px → 14~16px, 카드도 그만큼 크게 ② 빈칸이 낮고(24px) 글자가 16px보다 작아
+   아이폰·아이패드가 누를 때마다 확대 → 16px·34px ③ 표지가 2px 넘쳐 좌우로 흔들림 → 자름. 컴퓨터 화면은 그대로. */
+body{overflow-x:clip}
+@media (pointer:coarse),(max-width:640px){
+  input,textarea,select,.blank-input,.activity-input{font-size:16px!important}
+  .blank-input{min-height:34px;padding-block:4px}
+  .pk-b{min-height:44px}
+}
+@media (max-width:640px){
+  .container{overflow-x:clip}
+  .blank-input{padding-inline:3px;letter-spacing:-.03em;max-width:100%}
+  /* 네 칸 넘는 표 안 빈칸은 눌려서 글이 안 보인다 → 그 표만 옆으로 밀게 하고 빈칸은 다섯 글자 폭을 지킨다 */
+  table:has(tr>:nth-child(4)):has(.blank-input){display:block;overflow-x:auto}
+  td .blank-input{min-width:88px}
+  .ws-vcd-track>.ws-vcard{flex-basis:min(272px,80%);width:min(272px,80%);height:350px}
+  .ws-vcd-track>.ws-vcard .vcd-f img,.ws-vcd-track>.ws-vcard .vcd-noimg{height:188px}
+  .vcd-b{gap:8px}
+  .vcd-turn,.vcd-subtag{font-size:13px!important}
+  .vcd-bko{font-size:18px}
+  .vcd-split{font-size:14px}.vcd-mean{font-size:16px;line-height:1.5}
+  .vcd-sent{font-size:15px;line-height:1.55;font-style:normal}
+  .vcd-fam{font-size:14px;line-height:1.55}
+  .ws-vsub-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .ws-vsubcard{height:330px}
+  .ws-vsubcard .vcd-b>.vcd-fam{font-size:14px}
+  .ws-vcd-nav button{min-width:52px;min-height:44px}.vcd-count{font-size:15px}
+  blockquote.v2-voice .v2-who,.ws-read .ws-read-tag,.vid-badge{font-size:13px}
+  /* ④ 늘 붙어 있는 채점 막대가 화면의 5분의 1(165px)을 가렸다 → 점수 한 줄, 단추 한 줄 */
+  .control-bar,.container>.control-bar{flex-flow:column nowrap!important;align-items:stretch!important;gap:3px!important;padding:5px 10px!important}
+  .control-bar .score{flex:none!important;margin:0!important;font-size:13px!important;line-height:1.4!important;white-space:nowrap!important;text-align:center!important;overflow-x:auto;scrollbar-width:none}
+  .control-bar>div:last-child:not(.score){display:flex!important;flex:none!important;gap:6px;width:100%}
+  .control-bar .btn,.control-bar button{flex:1 1 auto!important;margin:0!important;padding:0 8px!important;font-size:14px!important;min-height:44px!important;white-space:nowrap!important}
+}
+</style>
 </head>
 <body>
 <div class="container">
@@ -1265,17 +1317,34 @@ function cmpStep(id,d){
   const g=document.getElementById(id); if(!g) return;
   cmpGo(id, (+(g.dataset.cur||0)) + d);
 }
-function norm(s){return (s||'').replace(/\s+/g,'').replace(/[·,.()（）\[\]]/g,'').toLowerCase();}
+function norm(s){return (s||'').replace(/\s+/g,'').replace(/[·ㆍ・‧,.()（）\[\]\-–]/g,'').toLowerCase();}
+function okAns(A,U,others){
+  // 맞음 규칙(2026-12-25): 앞말을 떼어 뜻이 달라진 답(신도시→도시)과 숫자가 다른 답(22,000→2,200)은 틀림
+  const a=norm(A),u=norm(U); if(!u) return false; if(u===a) return true;
+  const kn=a.replace(/^(1[0-2]|[1-9])(?=[가-힣])/,m=>['','일','이','삼','사','오','육','칠','팔','구','십','십일','십이'][+m]); if(kn!==a&&u===kn) return true;   // 3국 동맹 = 삼국 동맹
+  if(others&&others.has(u)) return false;   // 같은 장 다른 빈칸의 답이면 이 칸에서는 틀림(수요량 ← 수요)
+  const p=(A||'').match(/^(.+?)\s*[(（]([^)）]+)[)）]\s*$/);
+  if(p&&(u===norm(p[1])||u===norm(p[2]))) return true;
+  const d=s=>(s.match(/[0-9]+/g)||[]).join('|'), da=d(a), du=d(u);
+  if(du&&du!==da) return false;
+  if(u.length<a.length*0.6) return false;
+  if(/^[0-9]+$/.test(a)) return false;
+  if(a.startsWith(u)) return true;
+  if(da&&!du) return false;
+  const w=(A||'').trim().split(/\s+/);
+  for(let i=1;i<w.length;i++) if(norm(w.slice(i).join(' ')).startsWith(u)) return true;
+  return false;
+}
 window.HERO_LOCK = true;
 function check(){
   window.HERO_LOCK = false; var _hn = document.getElementById('hero-lock-note'); if (_hn) _hn.hidden = true;
-  let bc=0, oxc=0;
+  let bc=0, oxc=0; const answers=new Set([...document.querySelectorAll('.blank-input:not(.no-score)')].map(e=>norm(e.dataset.answer)));
   document.querySelectorAll('.blank-input').forEach(el=>{
     const a=norm(el.dataset.answer), u=norm(el.value);
     if(!u){el.classList.remove('correct','wrong');return;}
     // ⭐ 5/27 fix: no-score(활동·코드블록) input은 채점 시각 표시 제외
     if(el.classList.contains('no-score')){el.classList.remove('correct','wrong');return;}
-    const isCorrect=u===a||a.includes(u)&&u.length>=a.length*0.6;
+    const isCorrect=okAns(el.dataset.answer,el.value,answers);
     if(isCorrect){
       el.classList.add('correct');el.classList.remove('wrong');
       bc++;
@@ -1835,6 +1904,14 @@ function askReset(){
   }
   restore();   /* 처음 열 때 되살리기는 본 스크립트가 이미 끝냈다 — 카드만 이어서 */
 })();
+</script>
+<script id="ws-blank-label">/* 2026-12-25 ① 빈칸에 이름(화면 읽어 주는 기능이 "빈칸 3"이라고 읽게, 답은 넣지 않는다) ② 쓴 글이 칸보다 길면 칸이 넓어진다 */
+document.querySelectorAll('.blank-input').forEach(function(e){
+  var n=/^\d+$/.test(e.dataset.id||'')&&!e.classList.contains('no-score')?e.dataset.id:'',w=e.style.width;
+  if(!e.getAttribute('aria-label')&&!e.title)e.setAttribute('aria-label',n?'빈칸 '+n:'활동 칸');
+  var f=function(){if(e.tagName!=='INPUT')return;e.style.transition='none';e.style.width=w;if(e.scrollWidth>e.clientWidth+1)e.style.width=(e.scrollWidth+10)+'px'};
+  e.addEventListener('input',f);e.addEventListener('blur',f);
+});
 </script>
 </body>
 </html>
