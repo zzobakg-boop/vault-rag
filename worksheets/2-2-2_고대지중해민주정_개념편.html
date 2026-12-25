@@ -1134,6 +1134,55 @@ table:has(.ox-group) td:first-child { width: 46px; text-align: center; color: #6
 .control-bar .btn.btn-reset{background:#fff;color:#d93025;border:1px solid #f3b6b0;margin-right:14px!important}
 .control-bar .btn.btn-reset:hover{background:#fff4f3}
 </style>
+<style id="ws-touch-css">/* 2026-12-13 디자인 지시(시스템 [지시]·천대현 «디자인 전문가 도구로 다듬기») — 손가락 화면에서만 누를 곳 44px.
+   @media (pointer:coarse) 안이라 컴퓨터(마우스) 화면 모양은 그대로다. 색·글꼴은 건드리지 않는다.
+   문장 속 낱말 단추(.lm-n)·빈칸(.blank-input)은 넣지 않는다 — 줄 간격이 벌어지고, 글 속 누를 곳은 WCAG 2.5.8 예외다. */
+@media (pointer:coarse){
+  .pk-b,.btn,.wt-chip,.wt-pick,.hero-keyword,.v2-fold,.hg-zin,
+  .container select,.activity-input{min-height:44px}
+  .pk-prev,.pk-next,.vcd-prev,.vcd-next,.hg-zin{min-width:44px;min-height:44px}
+  .wt-chip,.hero-keyword{display:inline-flex;align-items:center}
+  /* 저장·채점 줄(v2.css .control-bar .btn min-height:32px)과 홀로그램 지도 단추는 뒤에 오는 규칙이 이겨서 !important로 올린다 */
+  .control-bar .btn,.control-bar button,.hg-modes button{min-height:44px!important}
+  .hg-zoom button{min-width:44px!important;min-height:44px!important}
+  /* 역사 확인(12/13): 맨 위 길잡이 막대(.v2-rail, 폰에선 위로 붙는다)는 칩·접기 단추가 44px(+8)이고, 채점 줄도 44px(+12)라
+     막대가 붙는 자리(top:var(--cbh))가 내려온다 → 표지 제목 첫 줄을 가리지 않게 막대 아래 여백을 14→34px */
+  .v2-rail a,.v2-rail .v2-fold{min-height:44px}
+  .v2-rail{margin-bottom:34px!important}
+}
+</style>
+<style id="ws-phone-css">/* 2026-12-25 공개 학습지 203장을 폰 폭 390으로 재어 나온 것 넷(천대현 12/25 "질과 겉모습을 함께 올리자").
+   ① 낱말 카드 뒷면 글자가 9~11px → 14~16px, 카드도 그만큼 크게 ② 빈칸이 낮고(24px) 글자가 16px보다 작아
+   아이폰·아이패드가 누를 때마다 확대 → 16px·34px ③ 표지가 2px 넘쳐 좌우로 흔들림 → 자름. 컴퓨터 화면은 그대로. */
+body{overflow-x:clip}
+@media (pointer:coarse),(max-width:640px){
+  input,textarea,select,.blank-input,.activity-input{font-size:16px!important}
+  .blank-input{min-height:34px;padding-block:4px}
+  .pk-b{min-height:44px}
+}
+@media (max-width:640px){
+  .container{overflow-x:clip}
+  .blank-input{padding-inline:3px;letter-spacing:-.03em;max-width:100%}
+  .ws-vcd-track>.ws-vcard{flex-basis:min(272px,80%);width:min(272px,80%);height:350px}
+  .ws-vcd-track>.ws-vcard .vcd-f img,.ws-vcd-track>.ws-vcard .vcd-noimg{height:188px}
+  .vcd-b{gap:8px}
+  .vcd-turn,.vcd-subtag{font-size:13px!important}
+  .vcd-bko{font-size:18px}
+  .vcd-split{font-size:14px}.vcd-mean{font-size:16px;line-height:1.5}
+  .vcd-sent{font-size:15px;line-height:1.55;font-style:normal}
+  .vcd-fam{font-size:14px;line-height:1.55}
+  .ws-vsub-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .ws-vsubcard{height:330px}
+  .ws-vsubcard .vcd-b>.vcd-fam{font-size:14px}
+  .ws-vcd-nav button{min-width:52px;min-height:44px}.vcd-count{font-size:15px}
+  blockquote.v2-voice .v2-who,.ws-read .ws-read-tag,.vid-badge{font-size:13px}
+  /* ④ 늘 붙어 있는 채점 막대가 화면의 5분의 1(165px)을 가렸다 → 점수 한 줄, 단추 한 줄 */
+  .control-bar,.container>.control-bar{flex-flow:column nowrap!important;align-items:stretch!important;gap:3px!important;padding:5px 10px!important}
+  .control-bar .score{flex:none!important;margin:0!important;font-size:13px!important;line-height:1.4!important;white-space:nowrap!important;text-align:center!important;overflow-x:auto;scrollbar-width:none}
+  .control-bar>div:last-child:not(.score){display:flex!important;flex:none!important;gap:6px;width:100%}
+  .control-bar .btn,.control-bar button{flex:1 1 auto!important;margin:0!important;padding:0 8px!important;font-size:14px!important;min-height:44px!important;white-space:nowrap!important}
+}
+</style>
 </head>
 <body>
 <div class="container">
@@ -1223,7 +1272,7 @@ table:has(.ox-group) td:first-child { width: 46px; text-align: center; color: #6
 <tr><td>조건</td><td>그리스의 상황</td><td>결과</td></tr>
 <tr><td>지형</td><td>산과 계곡이 많고 평야가 적음</td><td>넓은 영역 국가 형성 불가</td></tr>
 <tr><td>해안</td><td>섬과 항구가 많음</td><td>바다를 이용한 생활·교역 발달</td></tr>
-<tr><td>방어</td><td>침략이 잦음[^1]</td><td>방어하기 좋은 <strong>언덕</strong> 중심으로 정착</td></tr>
+<tr><td>방어</td><td>침략이 잦음<sup>1)</sup></td><td>방어하기 좋은 <strong>언덕</strong> 중심으로 정착</td></tr>
 </table>
 <br>
 <p>기원전 1200년경 에게 문명이 몰락한 후, 남쪽으로 내려간 그리스인들은 해안 가까운 방어지에 모여 작은 공동체를 이루었다. 이 작은 도시 국가들이 ①<input type="text" class="blank-input" data-answer="폴리스" data-id="1" style="width:68px" placeholder="">다.</p>
@@ -1273,7 +1322,7 @@ table:has(.ox-group) td:first-child { width: 46px; text-align: center; color: #6
 <tr><td>계층</td><td>비율</td><td>역할</td></tr>
 <tr><td>자유 시민(스파르티아타이)</td><td>약 5~10%</td><td>정치·군사 전념</td></tr>
 <tr><td>페리오이코이(반자유민)</td><td>약 10~15%</td><td>상공업, 군 복무</td></tr>
-<tr><td>⑧<input type="text" class="blank-input" data-answer="헤일로타이" data-id="8" style="width:100px" placeholder="">(예속민)[^2]</td><td>약 70~80%</td><td>농업 노동</td></tr>
+<tr><td>⑧<input type="text" class="blank-input" data-answer="헤일로타이" data-id="8" style="width:100px" placeholder="">(예속민)<sup>2)</sup></td><td>약 70~80%</td><td>농업 노동</td></tr>
 </table>
 <br>
 <pre class="code-block">
@@ -1295,7 +1344,7 @@ table:has(.ox-group) td:first-child { width: 46px; text-align: center; color: #6
 <p>정치는 왕과 귀족이 담당했으나, 나라의 중대사는 ⑨<input type="text" class="blank-input" data-answer="민회" data-id="9" style="width:60px" placeholder="">에서 결정했다.</p>
 <br>
 <blockquote>⚠️ <strong>자주 하는 오해 — "스파르타도 민주정이었다?"</strong></blockquote>
-<blockquote>스파르타에도 민회(아펠라)가 있어 민주적으로 보일 수 있으나, 실권은 왕 2명[^7]과 원로회, 감독관 5명이 쥐었다. 민회는 제안에 <strong>찬반만 외치는 거수기</strong> 역할에 가까웠다. 아테네 민주정과는 <strong>결이 전혀 다르다.</strong></blockquote>
+<blockquote>스파르타에도 민회(아펠라)가 있어 민주적으로 보일 수 있으나, 실권은 왕 2명<sup>7)</sup>과 원로회, 감독관 5명이 쥐었다. 민회는 제안에 <strong>찬반만 외치는 거수기</strong> 역할에 가까웠다. 아테네 민주정과는 <strong>결이 전혀 다르다.</strong></blockquote>
 <br>
 <h3>3-2. 아테네 — "왜 평민이 정치에 낄 수 있었나?"</h3>
 <br>
@@ -1372,8 +1421,8 @@ table:has(.ox-group) td:first-child { width: 46px; text-align: center; color: #6
 <table>
 <tr><td>정책</td><td>내용</td></tr>
 <tr><td>부족제 개편</td><td>⑭<input type="text" class="blank-input" data-answer="혈연" data-id="14" style="width:60px" placeholder=""> 중심 4개 부족 → <strong>지역 중심 10개 부족</strong>으로 재편 (귀족 가문끼리 뭉치던 끈을 끊음)</td></tr>
-<tr><td>500인 평의회[^4]</td><td>각 부족에서 50명씩 <strong>제비뽑기</strong>로 선발, 민회 안건 준비·행정 담당</td></tr>
-<tr><td>도편 추방제[^5]</td><td>독재자 출현 방지용 <strong>예방 장치</strong></td></tr>
+<tr><td>500인 평의회<sup>4)</sup></td><td>각 부족에서 50명씩 <strong>제비뽑기</strong>로 선발, 민회 안건 준비·행정 담당</td></tr>
+<tr><td>도편 추방제<sup>5)</sup></td><td>독재자 출현 방지용 <strong>예방 장치</strong></td></tr>
 </table>
 <br>
 <pre class="code-block">
@@ -1445,7 +1494,7 @@ table:has(.ox-group) td:first-child { width: 46px; text-align: center; color: #6
 
 </pre>
 <br>
-<p>→ 민주정에 참여할 수 있었던 <strong>성인 남성 시민</strong>[^6]은 전체 인구의 약 10~15%에 불과했다.</p>
+<p>→ 민주정에 참여할 수 있었던 <strong>성인 남성 시민</strong><sup>6)</sup>은 전체 인구의 약 10~15%에 불과했다.</p>
 <br>
 <blockquote>💡 <strong>핵심 질문 (★중요)</strong></blockquote>
 <blockquote>"모든 시민이 평등"했던 게 아니라 <strong>"시민으로 인정된 사람들"이 평등</strong>했다. 노예가 열심히 일해 준 덕분에 시민이 시간을 내 정치를 할 수 있었다는 점도 함께 봐야 한다. 아테네 민주정은 "<strong>시민 범위를 누가 정하는가</strong>"라는 질문을 오늘날 우리에게 남겼다.</blockquote>
@@ -1684,18 +1733,18 @@ table:has(.ox-group) td:first-child { width: 46px; text-align: center; color: #6
 <br>
 </section><h2>📎 각주</h2>
 <br>
-<p>[^1]: <strong>왜 "침략이 잦았나"?</strong> 미케네 문명 몰락 후 약 400년간(기원전 1200~800) 중앙 권력 부재로 에게해 일대에 해적·부족 간 약탈이 상시화되었다. 투키디데스는 『펠로폰네소스 전쟁사』 제1권(1.5~1.8)에서 "옛 그리스인들은 해적의 약탈이 두려워 도시를 해안에서 떨어진 곳에 세웠다"고 직접 기록했다. 뒤에 생긴 도시들은 바닷가에 세우되 성벽을 둘렀다고도 적었다(1.7). 어느 쪽이든 폴리스가 지키기 좋은 <strong>높은 곳</strong>(아크로폴리스=akro '높은'+polis '도시')에 성채를 둔 것은 이런 불안 때문이었다.</p>
+<p>1) <strong>왜 "침략이 잦았나"?</strong> 미케네 문명 몰락 후 약 400년간(기원전 1200~800) 중앙 권력 부재로 에게해 일대에 해적·부족 간 약탈이 상시화되었다. 투키디데스는 『펠로폰네소스 전쟁사』 제1권(1.5~1.8)에서 "옛 그리스인들은 해적의 약탈이 두려워 도시를 해안에서 떨어진 곳에 세웠다"고 직접 기록했다. 뒤에 생긴 도시들은 바닷가에 세우되 성벽을 둘렀다고도 적었다(1.7). 어느 쪽이든 폴리스가 지키기 좋은 <strong>높은 곳</strong>(아크로폴리스=akro '높은'+polis '도시')에 성채를 둔 것은 이런 불안 때문이었다.</p>
 <br>
-<p>[^2]: <strong>헤일로타이는 누구?</strong> 스파르타가 기원전 8세기 후반 메세니아를 정복하면서 예속시킨 피정복민 집단. 플루타르코스 『뤼쿠르고스전』과 헤로도토스 『역사』(9.10)는 헤일로타이가 스파르타 농경지에서 강제 노동을 담당했다고 기록했다. 헤일로타이 수는 스파르타 시민의 7~10배로 추정되며, 이 압도적 인구차가 스파르타의 <strong>전쟁 국가화</strong>를 강제한 구조적 원인이다.</p>
+<p>2) <strong>헤일로타이는 누구?</strong> 스파르타가 기원전 8세기 후반 메세니아를 정복하면서 예속시킨 피정복민 집단. 플루타르코스 『뤼쿠르고스전』과 헤로도토스 『역사』(9.10)는 헤일로타이가 스파르타 농경지에서 강제 노동을 담당했다고 기록했다. 헤일로타이 수는 스파르타 시민의 7~10배로 추정되며, 이 압도적 인구차가 스파르타의 <strong>전쟁 국가화</strong>를 강제한 구조적 원인이다.</p>
 <br>
 <br>
-<p>[^4]: <strong>500인 평의회(불레, boulē).</strong> 클레이스테네스가 기원전 508/7년 설치한 기관. 새로 편성한 10개 지역 부족에서 각 50명씩 <strong>추첨</strong>으로 1년 임기 선출. 민회(에클레시아)에 상정할 안건을 미리 검토·준비하고 일상 행정을 처리했다. 출처: 아리스토텔레스 『아테네 정치체제』 제21~22장. 이 기관이 <strong>귀족 가문끼리의 연줄을 끊고</strong> 모든 시민에게 공직 순환 기회를 준 핵심 장치였다.</p>
+<p>4) <strong>500인 평의회(불레, boulē).</strong> 클레이스테네스가 기원전 508/7년 설치한 기관. 새로 편성한 10개 지역 부족에서 각 50명씩 <strong>추첨</strong>으로 1년 임기 선출. 민회(에클레시아)에 상정할 안건을 미리 검토·준비하고 일상 행정을 처리했다. 출처: 아리스토텔레스 『아테네 정치체제』 제21~22장. 이 기관이 <strong>귀족 가문끼리의 연줄을 끊고</strong> 모든 시민에게 공직 순환 기회를 준 핵심 장치였다.</p>
 <br>
-<p>[^5]: <strong>도편 추방제 세부 절차.</strong> 매년 민회가 시행 여부를 먼저 표결. 가결 시 시민들이 위험 인물의 이름을 도자기 파편(오스트라콘, ostrakon)에 적어 제출. 총 6,000표 이상이 모이면 최다 득표자 1인이 10년간 국외로 추방되나, <strong>재산과 시민권은 유지</strong>되었다. 출처: 아리스토텔레스 『아테네 정치체제』 제22장, 플루타르코스 『영웅전』(테미스토클레스·아리스티데스). 실제로 페르시아 전쟁의 영웅 <strong>테미스토클레스</strong>, "정의로운 자" 아리스티데스도 이 제도로 추방당한 사례가 있어, 선동에 악용될 위험을 함께 보여준다.</p>
+<p>5) <strong>도편 추방제 세부 절차.</strong> 매년 민회가 시행 여부를 먼저 표결. 가결 시 시민들이 위험 인물의 이름을 도자기 파편(오스트라콘, ostrakon)에 적어 제출. 총 6,000표 이상이 모이면 최다 득표자 1인이 10년간 국외로 추방되나, <strong>재산과 시민권은 유지</strong>되었다. 출처: 아리스토텔레스 『아테네 정치체제』 제22장, 플루타르코스 『영웅전』(테미스토클레스·아리스티데스). 실제로 페르시아 전쟁의 영웅 <strong>테미스토클레스</strong>, "정의로운 자" 아리스티데스도 이 제도로 추방당한 사례가 있어, 선동에 악용될 위험을 함께 보여준다.</p>
 <br>
-<p>[^6]: <strong>아테네 시민 비율 추정.</strong> 페리클레스 시대(기원전 5세기 중엽) 아테네 아티카 지역 전체 인구는 약 25~30만 명으로 추정되며, 이 중 정치 참여 가능한 성인 남성 시민은 약 3~4만 명(10~15%) 수준이었다. 여성(약 25%), 노예(약 30~40%), 외국인 거주자 메토이코이(약 10%)가 나머지를 차지. 출처: 한센(M. H. Hansen), 『The Athenian Democracy in the Age of Demosthenes』(1991). 이 수치는 학자마다 편차가 있으나, "다수가 배제된 소수 시민의 민주정"이라는 구조적 특징은 일치한다.</p>
+<p>6) <strong>아테네 시민 비율 추정.</strong> 페리클레스 시대(기원전 5세기 중엽) 아테네 아티카 지역 전체 인구는 약 25~30만 명으로 추정되며, 이 중 정치 참여 가능한 성인 남성 시민은 약 3~4만 명(10~15%) 수준이었다. 여성(약 25%), 노예(약 30~40%), 외국인 거주자 메토이코이(약 10%)가 나머지를 차지. 출처: 한센(M. H. Hansen), 『The Athenian Democracy in the Age of Demosthenes』(1991). 이 수치는 학자마다 편차가 있으나, "다수가 배제된 소수 시민의 민주정"이라는 구조적 특징은 일치한다.</p>
 <br>
-<p>[^7]: <strong>스파르타의 "왕 2명" 체제(이중 왕정).</strong> 스파르타에는 두 왕실 가문 — <strong>아기아드가</strong>(家)와 <strong>에우리폰티드가</strong> — 에서 각각 한 명씩 왕을 배출해 항상 왕이 2명 공존했다. 전설상 쌍둥이 왕자에서 비롯되었다고 전해지며, 헤로도토스 『역사』 제6권(51~60장)에 상세히 기록되어 있다. 두 왕은 서로 견제하며 주로 <strong>군사 지휘</strong>와 <strong>제사</strong>를 담당했고, 일상 정치는 장로회(게루시아, 왕 2명 포함 30명)와 감독관(에포로이, 5명)이 나눠 맡았다. 한 사람에게 권력이 집중되지 않도록 설계된 <strong>이중 권력 장치</strong>였다는 점이 특징이다.</p>
+<p>7) <strong>스파르타의 "왕 2명" 체제(이중 왕정).</strong> 스파르타에는 두 왕실 가문 — <strong>아기아드가</strong>(家)와 <strong>에우리폰티드가</strong> — 에서 각각 한 명씩 왕을 배출해 항상 왕이 2명 공존했다. 전설상 쌍둥이 왕자에서 비롯되었다고 전해지며, 헤로도토스 『역사』 제6권(51~60장)에 상세히 기록되어 있다. 두 왕은 서로 견제하며 주로 <strong>군사 지휘</strong>와 <strong>제사</strong>를 담당했고, 일상 정치는 장로회(게루시아, 왕 2명 포함 30명)와 감독관(에포로이, 5명)이 나눠 맡았다. 한 사람에게 권력이 집중되지 않도록 설계된 <strong>이중 권력 장치</strong>였다는 점이 특징이다.</p>
 <br>
 <blockquote>그림·지도 출처는 <a href="https://github.com/zzobakg-boop/vault-rag/blob/main/worksheets/images/CREDITS.md" target="_blank" rel="noopener">출처 모음</a>에 있다.</blockquote>
 </div>
@@ -2222,6 +2271,13 @@ function askReset(){
   if (has && !confirm("적은 답이 모두 지워져요. 정말 초기화할까요?\n\n저장하려던 거라면 '취소'를 누르고 💾 저장을 누르세요.")) return;
   reset();
 }
+</script>
+<script id="ws-blank-label">/* 2026-12-25 ① 빈칸에 이름(화면 읽어 주는 기능이 "빈칸 3"이라고 읽게, 답은 넣지 않는다) ② 쓴 글이 칸보다 길면 칸이 넓어진다 */
+document.querySelectorAll('.blank-input').forEach(function(e,i){
+  if(!e.getAttribute('aria-label')&&!e.title)e.setAttribute('aria-label','빈칸 '+(i+1));
+  var f=function(){if(e.tagName==='INPUT'&&e.scrollWidth>e.clientWidth+1)e.style.width=(e.scrollWidth+10)+'px'};
+  e.addEventListener('input',f);e.addEventListener('blur',f);
+});
 </script>
 </body>
 </html>
