@@ -5259,7 +5259,7 @@ def main():
     #   본문 17px·줄간격 1.85·단계 카드·입담/교과서/질문 목소리 구분·오늘의 길(접기·왼쪽/위 고르기·채운 칸).
     #   입력칸·data-id·정답은 건드리지 않는다(배치·모양만). 키가 없는 차시는 출력이 이전과 같다.
     with open(blank_file, 'r', encoding='utf-8') as _f:
-        _dm = re.search(r'^design:[ \t]*["\']?(v2)["\']?[ \t]*$', _f.read()[:3000], re.M)
+        _dm = re.search(r'^design:[ \t]*["\']?(v2|v3)["\']?[ \t]*$', _f.read()[:3000], re.M)
     _design = _dm.group(1) if _dm else None
     # 2026-10-28 천대현(사회 7-4 시험판 → «사회는 샘플대로 7-5차시부터») — v2 위의 사회 층, opt-in.
     #   frontmatter `design_layer: 사회교재` 이면 ws_design/v2s(표지 세 층·넘김 카드뉴스·교과서 상자 결 맞춤)와
@@ -5352,6 +5352,9 @@ def main():
             return h
         _css = open(os.path.join(_dd, _design + '.css'), encoding='utf-8').read()
         _js = open(os.path.join(_dd, _design + '.js'), encoding='utf-8').read()
+        # 2026-12-25 시험 — design: v3 = 한 쪽씩 넘기는 책(ws_design/v3.*). v2 층 자리에 들어가고, 뒤 층(v2s·v2t·gloss·linkmap)은 그대로 얹힌다.
+        if _design == 'v3':
+            h = h.replace('</head>', '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">\n</head>', 1)
         h = h.replace('</head>', '<style id="ws-design-' + _design + '">' + _css + '</style>\n</head>', 1)
         i = h.rfind('</body>')
         h = h[:i] + '<script id="ws-design-' + _design + '-js">' + _js + '</script>\n' + h[i:]
