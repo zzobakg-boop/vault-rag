@@ -1370,6 +1370,55 @@ details.v2t-legend summary i{font-style:normal;color:var(--mute);font-weight:600
 details.v2t-legend ul{margin-top:10px}
 .v2t-ico{font-size:.72em;opacity:.75;margin-right:.25em;vertical-align:.08em;font-family:system-ui,sans-serif}
 </style>
+<style id="ws-touch-css">/* 2026-12-13 디자인 지시(시스템 [지시]·천대현 «디자인 전문가 도구로 다듬기») — 손가락 화면에서만 누를 곳 44px.
+   @media (pointer:coarse) 안이라 컴퓨터(마우스) 화면 모양은 그대로다. 색·글꼴은 건드리지 않는다.
+   문장 속 낱말 단추(.lm-n)·빈칸(.blank-input)은 넣지 않는다 — 줄 간격이 벌어지고, 글 속 누를 곳은 WCAG 2.5.8 예외다. */
+@media (pointer:coarse){
+  .pk-b,.btn,.wt-chip,.wt-pick,.hero-keyword,.v2-fold,.hg-zin,
+  .container select,.activity-input{min-height:44px}
+  .pk-prev,.pk-next,.vcd-prev,.vcd-next,.hg-zin{min-width:44px;min-height:44px}
+  .wt-chip,.hero-keyword{display:inline-flex;align-items:center}
+  /* 저장·채점 줄(v2.css .control-bar .btn min-height:32px)과 홀로그램 지도 단추는 뒤에 오는 규칙이 이겨서 !important로 올린다 */
+  .control-bar .btn,.control-bar button,.hg-modes button{min-height:44px!important}
+  .hg-zoom button{min-width:44px!important;min-height:44px!important}
+  /* 역사 확인(12/13): 맨 위 길잡이 막대(.v2-rail, 폰에선 위로 붙는다)는 칩·접기 단추가 44px(+8)이고, 채점 줄도 44px(+12)라
+     막대가 붙는 자리(top:var(--cbh))가 내려온다 → 표지 제목 첫 줄을 가리지 않게 막대 아래 여백을 14→34px */
+  .v2-rail a,.v2-rail .v2-fold{min-height:44px}
+  .v2-rail{margin-bottom:34px!important}
+}
+</style>
+<style id="ws-phone-css">/* 2026-12-25 공개 학습지 203장을 폰 폭 390으로 재어 나온 것 넷(천대현 12/25 "질과 겉모습을 함께 올리자").
+   ① 낱말 카드 뒷면 글자가 9~11px → 14~16px, 카드도 그만큼 크게 ② 빈칸이 낮고(24px) 글자가 16px보다 작아
+   아이폰·아이패드가 누를 때마다 확대 → 16px·34px ③ 표지가 2px 넘쳐 좌우로 흔들림 → 자름. 컴퓨터 화면은 그대로. */
+body{overflow-x:clip}
+@media (pointer:coarse),(max-width:640px){
+  input,textarea,select,.blank-input,.activity-input{font-size:16px!important}
+  .blank-input{min-height:34px;padding-block:4px}
+  .pk-b{min-height:44px}
+}
+@media (max-width:640px){
+  .container{overflow-x:clip}
+  .blank-input{padding-inline:3px;letter-spacing:-.03em;max-width:100%}
+  .ws-vcd-track>.ws-vcard{flex-basis:min(272px,80%);width:min(272px,80%);height:350px}
+  .ws-vcd-track>.ws-vcard .vcd-f img,.ws-vcd-track>.ws-vcard .vcd-noimg{height:188px}
+  .vcd-b{gap:8px}
+  .vcd-turn,.vcd-subtag{font-size:13px!important}
+  .vcd-bko{font-size:18px}
+  .vcd-split{font-size:14px}.vcd-mean{font-size:16px;line-height:1.5}
+  .vcd-sent{font-size:15px;line-height:1.55;font-style:normal}
+  .vcd-fam{font-size:14px;line-height:1.55}
+  .ws-vsub-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .ws-vsubcard{height:330px}
+  .ws-vsubcard .vcd-b>.vcd-fam{font-size:14px}
+  .ws-vcd-nav button{min-width:52px;min-height:44px}.vcd-count{font-size:15px}
+  blockquote.v2-voice .v2-who,.ws-read .ws-read-tag,.vid-badge{font-size:13px}
+  /* ④ 늘 붙어 있는 채점 막대가 화면의 5분의 1(165px)을 가렸다 → 점수 한 줄, 단추 한 줄 */
+  .control-bar,.container>.control-bar{flex-flow:column nowrap!important;align-items:stretch!important;gap:3px!important;padding:5px 10px!important}
+  .control-bar .score{flex:none!important;margin:0!important;font-size:13px!important;line-height:1.4!important;white-space:nowrap!important;text-align:center!important;overflow-x:auto;scrollbar-width:none}
+  .control-bar>div:last-child:not(.score){display:flex!important;flex:none!important;gap:6px;width:100%}
+  .control-bar .btn,.control-bar button{flex:1 1 auto!important;margin:0!important;padding:0 8px!important;font-size:14px!important;min-height:44px!important;white-space:nowrap!important}
+}
+</style>
 </head>
 <body>
 <div class="container">
@@ -1550,6 +1599,21 @@ function cmpStep(id,d){
   cmpGo(id, (+(g.dataset.cur||0)) + d);
 }
 function norm(s){return (s||'').replace(/\s+/g,'').replace(/[·,.()（）\[\]]/g,'').toLowerCase();}
+function okAns(A,U){
+  // 맞음 규칙(2026-12-25): 앞말을 떼어 뜻이 달라진 답(신도시→도시)과 숫자가 다른 답(22,000→2,200)은 틀림
+  const a=norm(A),u=norm(U); if(!u) return false; if(u===a) return true;
+  const p=(A||'').match(/^(.+?)\s*[(（]([^)）]+)[)）]\s*$/);
+  if(p&&(u===norm(p[1])||u===norm(p[2]))) return true;
+  const d=s=>(s.match(/[0-9]+/g)||[]).join('|'), da=d(a), du=d(u);
+  if(du&&du!==da) return false;
+  if(u.length<a.length*0.6) return false;
+  if(/^[0-9]+$/.test(a)) return false;
+  if(a.startsWith(u)) return true;
+  if(da&&!du) return false;
+  const w=(A||'').trim().split(/\s+/);
+  for(let i=1;i<w.length;i++) if(norm(w.slice(i).join(' ')).startsWith(u)) return true;
+  return false;
+}
 window.HERO_LOCK = true;
 function check(){
   window.HERO_LOCK = false; var _hn = document.getElementById('hero-lock-note'); if (_hn) _hn.hidden = true;
@@ -1559,7 +1623,7 @@ function check(){
     if(!u){el.classList.remove('correct','wrong');return;}
     // ⭐ 5/27 fix: no-score(활동·코드블록) input은 채점 시각 표시 제외
     if(el.classList.contains('no-score')){el.classList.remove('correct','wrong');return;}
-    const isCorrect=u===a||a.includes(u)&&u.length>=a.length*0.6;
+    const isCorrect=okAns(el.dataset.answer,el.value);
     if(isCorrect){
       el.classList.add('correct');el.classList.remove('wrong');
       bc++;
@@ -2345,6 +2409,13 @@ if(sw){sw.classList.add('v2t-seeing');tag(sw,'사진으로 읽기');var hk=docum
 /* 제목 앞 이모지: 첫 글자 마디만 잘라 작은 span에(글자·입력칸 불변) */
 [].slice.call(document.querySelectorAll('.v2-sec h2')).forEach(function(h){var n=h.firstChild;if(!n||n.nodeType!==3)return;var m=n.data.match(/^\s*([\u2600-\u27BF\uD83C-\uDBFF\uDC00-\uDFFF\uFE0F]+)\s*/);if(!m)return;var r=n.splitText(m[0].length);var s=document.createElement('span');s.className='v2t-ico';s.textContent=m[1];h.insertBefore(s,r);h.removeChild(n)});
 })();
+</script>
+<script id="ws-blank-label">/* 2026-12-25 ① 빈칸에 이름(화면 읽어 주는 기능이 "빈칸 3"이라고 읽게, 답은 넣지 않는다) ② 쓴 글이 칸보다 길면 칸이 넓어진다 */
+document.querySelectorAll('.blank-input').forEach(function(e,i){
+  if(!e.getAttribute('aria-label')&&!e.title)e.setAttribute('aria-label','빈칸 '+(i+1));
+  var f=function(){if(e.tagName==='INPUT'&&e.scrollWidth>e.clientWidth+1)e.style.width=(e.scrollWidth+10)+'px'};
+  e.addEventListener('input',f);e.addEventListener('blur',f);
+});
 </script>
 </body>
 </html>
