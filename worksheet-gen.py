@@ -5365,6 +5365,16 @@ def main():
         h = h.replace('</head>', '<style id="ws-design-' + _design + '">' + _css + '</style>\n</head>', 1)
         i = h.rfind('</body>')
         h = h[:i] + '<script id="ws-design-' + _design + '-js">' + _js + '</script>\n' + h[i:]
+        # 움직이는 활동: 원고에 <div data-fx="이름"></div>, 원고 곁에 화면.js(필수)·화면.css(선택). v3에서만.
+        if _design == 'v3' and re.search(r'<div data-fx="', h):
+            _sd = os.path.dirname(os.path.abspath(blank_file)); _rd = lambda p: open(p, encoding='utf-8').read() if os.path.exists(p) else ''
+            _fj = _rd(os.path.join(_sd, '화면.js'))
+            _miss = [k for k in re.findall(r'<div data-fx="([^"]+)"', h) if not re.search(r'\.on\(\s*["\']' + re.escape(k) + r'["\']', _fj)]
+            if _miss:
+                print('🔴 화면.js에 없는 활동:', ', '.join(_miss))
+            h = h.replace('</head>', '<style id="ws-fx-css">' + _rd(os.path.join(_dd, 'fx.css')) + _rd(os.path.join(_sd, '화면.css')) + '</style>\n</head>', 1)
+            i = h.rfind('</body>')
+            h = h[:i] + '<script id="ws-fx-js">' + _rd(os.path.join(_dd, 'fx.js')) + _fj + '\n' + _rd(os.path.join(_dd, 'fx_run.js')) + '</script>\n' + h[i:]
         # 2026-11-11 천대현(4-3-3 검토판 «선생님 입담에 비율을 그대로 두되 어울리는 선생님 캐릭터를 넣고 그 선생님이 말하는 것처럼») — opt-in.
         #   frontmatter `voice_avatar: <images 안 파일 이름>` 이면 입담 상자 왼쪽 🎙️ 자리에 그 얼굴을 두고, 상자를 그 사람이 말하는
         #   말풍선(꼬리 달린 상자)으로 바꾼다. 상자 폭·글자 크기는 그대로. 키가 없는 차시는 출력이 이전과 같다.

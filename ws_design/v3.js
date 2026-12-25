@@ -30,7 +30,7 @@ $('blockquote',C).forEach(function(b){
 });
 $('p',C).forEach(function(p){var t=p.textContent.trim();
   if(/^💬/.test(t)){p.classList.add('v2-q');strip(p)}
-  else if(/^(✍|🔜|🏠|📌|👉|📖|🎯)/.test(t))strip(p);
+  else if(/^(✍|🗣|🔜|🏠|📌|👉|📖|🎯)/.test(t)){if(/^✍/.test(t))p.classList.add('ws-write');if(/^🗣/.test(t))p.classList.add('ws-say');strip(p)}
   if(/^- /.test(t)){p.classList.add('v3-li');var n=firstText(p);n.nodeValue=n.nodeValue.replace(/^\s*-\s*/,'')}
   var s=p.firstElementChild;if(s&&s.tagName==='STRONG'&&/^[①-⑨]/.test(t)&&firstText(p).parentNode===s){p.classList.add('v3-go');undash(s)}
   if(p.textContent.indexOf('___')>=0){p.classList.add('v3-frame');var w=D.createTreeWalker(p,NodeFilter.SHOW_TEXT),a=[],x;while((x=w.nextNode()))if(x.nodeValue.indexOf('___')>=0)a.push(x);
