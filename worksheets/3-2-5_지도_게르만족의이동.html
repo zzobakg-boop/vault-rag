@@ -131,6 +131,9 @@ body{overflow-x:clip}
 @media (max-width:640px){
   .container{overflow-x:clip}
   .blank-input{padding-inline:3px;letter-spacing:-.03em;max-width:100%}
+  /* 네 칸 넘는 표 안 빈칸은 눌려서 글이 안 보인다 → 그 표만 옆으로 밀게 하고 빈칸은 다섯 글자 폭을 지킨다 */
+  table:has(tr>:nth-child(4)):has(.blank-input){display:block;overflow-x:auto}
+  td .blank-input{min-width:88px}
   .ws-vcd-track>.ws-vcard{flex-basis:min(272px,80%);width:min(272px,80%);height:350px}
   .ws-vcd-track>.ws-vcard .vcd-f img,.ws-vcd-track>.ws-vcard .vcd-noimg{height:188px}
   .vcd-b{gap:8px}
@@ -708,9 +711,10 @@ const GEO = {"bbox":[-18,27.5,44.5,61.2],"land":[[[[32.98,34.57],[32.49,34.7],[3
 })();
 </script>
 <script id="ws-blank-label">/* 2026-12-25 ① 빈칸에 이름(화면 읽어 주는 기능이 "빈칸 3"이라고 읽게, 답은 넣지 않는다) ② 쓴 글이 칸보다 길면 칸이 넓어진다 */
-document.querySelectorAll('.blank-input').forEach(function(e,i){
-  if(!e.getAttribute('aria-label')&&!e.title)e.setAttribute('aria-label','빈칸 '+(i+1));
-  var f=function(){if(e.tagName==='INPUT'&&e.scrollWidth>e.clientWidth+1)e.style.width=(e.scrollWidth+10)+'px'};
+document.querySelectorAll('.blank-input').forEach(function(e){
+  var n=/^\d+$/.test(e.dataset.id||'')&&!e.classList.contains('no-score')?e.dataset.id:'',w=e.style.width;
+  if(!e.getAttribute('aria-label')&&!e.title)e.setAttribute('aria-label',n?'빈칸 '+n:'활동 칸');
+  var f=function(){if(e.tagName!=='INPUT')return;e.style.transition='none';e.style.width=w;if(e.scrollWidth>e.clientWidth+1)e.style.width=(e.scrollWidth+10)+'px'};
   e.addEventListener('input',f);e.addEventListener('blur',f);
 });
 </script>
