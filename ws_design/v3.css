@@ -159,6 +159,7 @@ textarea.v3-ta:focus,textarea.essay-input:focus{border-color:var(--c)!important;
 .ws-gal,.ws-cmp,.ws-sw{border-radius:10px!important;box-shadow:none!important;border:0!important;background:var(--voice)!important}
 .ws-do .ws-gal,.ws-do .ws-cmp,.ws-do .ws-sw{background:#fff!important}
 .ws-gal-dot,.ws-cmp-tab{min-height:44px;border-radius:8px!important;background:#fff!important;border:1.5px solid var(--line)!important;color:var(--ink)!important}.ws-gal-dot.on,.ws-cmp-tab.on{background:var(--c)!important;border-color:var(--c)!important;color:#fff!important}
+.ws-sw button[aria-selected=true],.ws-sw .on{background:var(--c)!important;border-color:var(--c)!important;color:#fff!important}.ws-sw [role=tablist],.ws-sw-tabs{border-color:var(--c)!important}
 .ws-cmp-head span{background:var(--ink)!important;color:#fff!important}.ws-cmp-head span+span{background:var(--c)!important}
 
 /* 표지 */

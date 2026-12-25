@@ -18,8 +18,8 @@ $('blockquote',C).forEach(function(b){
   var t=b.textContent.trim();
   if(/^🎙/.test(t)){b.classList.add('v2-voice');strip(b);b.insertBefore(mk('span','v2-who','선생님 이야기'),b.firstChild)}
   else if(/^📕/.test(t)){b.classList.add('v2-task');strip(b);
-    var m=b.textContent.trim().match(/^(교과서\s*[\d~·,\s쪽]*쪽[^펴]*?)\s*(펴고[^·]*)·\s*배정 시간\s*(\S*분)\s*(.*)$/);
-    if(m&&!b.querySelector('input,textarea,a,button')){b.classList.add('v3-tk');b.textContent='';b.appendChild(mk('span','v3-bk',m[1].trim()));b.appendChild(mk('span','v3-how',m[2].trim()+(m[4]?' '+m[4]:'')));b.appendChild(mk('span','v3-min',m[3]))}}
+    var m=b.textContent.trim().match(/^(교과서\s*[\d~·,\s쪽]*쪽[^펴]*?)\s*(펴고[^·]*)(?:·\s*배정 시간\s*(\S*분)\s*(.*))?$/);
+    if(m&&!b.querySelector('input,textarea,a,button')){b.classList.add('v3-tk');b.textContent='';b.appendChild(mk('span','v3-bk',m[1].trim()));b.appendChild(mk('span','v3-how',m[2].trim()+(m[4]?' '+m[4]:'')));if(m[3])b.appendChild(mk('span','v3-min',m[3]))}}
   else if(/^💡/.test(t)){b.classList.add('v2-key');strip(b);if(!/물음|열쇳말|핵심/.test(t.slice(0,24))&&t.length>90)b.classList.add('v3-note');
     /* 머리말은 이름표로, ㉠㉡㉢은 줄마다 */
     var ks=b.firstElementChild;if(ks&&ks.tagName==='STRONG'&&firstText(b).parentNode===ks&&ks.textContent.trim().length<14){ks.classList.add('v3-kl');undash(ks);var kn=ks.nextSibling;if(kn&&kn.nodeType===3)kn.nodeValue=kn.nodeValue.replace(/^\s*:\s*/,'')}
