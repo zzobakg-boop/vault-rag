@@ -2,7 +2,7 @@
    v2 층 위에 얹는 것(v2s·v2t·gloss·linkmap·voice_avatar)이 쓰는 class(v2-sec, v2-kicker, v2-voice …)는 그대로 붙여 준다. */
 (function(){
 var C=document.querySelector('.container'); if(!C) return;
-var D=document,H=D.documentElement,TEACH=!D.getElementById('score'),$=function(s,r){return [].slice.call((r||D).querySelectorAll(s))};
+var D=document,H=D.documentElement,TEACH=!D.getElementById('score')&&!D.getElementById('submitBtn'),$=function(s,r){return [].slice.call((r||D).querySelectorAll(s))};
 function mk(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function firstText(el){var w=D.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode()))if(n.nodeValue.trim())return n;return null}
 var EMO=/^[\s←-⇿⌀-⏿☀-➿⬀-⯿️‍\uD83C-􏰀-\uDFFF]+/;
@@ -53,6 +53,9 @@ D.addEventListener('keydown',function(e){
   var v=$('.blank-input').filter(function(x){return x.offsetParent});var n=v[v.indexOf(t)+1];n?n.focus():t.blur();
 },true);
 
+/* 옛 글자 상자(┌─┐)는 폭이 좁으면 깨진다: 테두리 글자만 걷는다 */
+$('pre',C).forEach(function(q){if(!/[┌┐└┘│║╔]/.test(q.textContent))return;var w=D.createTreeWalker(q,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode()))n.nodeValue=n.nodeValue.split('\n').filter(function(l){return !/^[\s─━═┌┐└┘├┤┬┴┼│║╔╗╚╝╠╣]*$/.test(l)||!/[─━═]/.test(l)}).map(function(l){return /[│║]/.test(l)?l.replace(/[│║]/g,' ').replace(/ {2,}/g,'  ').replace(/^ +/,''):l}).join('\n')});
+
 /* 3. 표: 폰에서 줄마다 한 장으로 */
 $('table',C).forEach(function(t){
   var r=[].slice.call(t.rows);if(r.length<2||t.querySelector('[colspan],[rowspan]'))return;
@@ -100,6 +103,19 @@ secs.forEach(function(s,k){
   else{var ht=h.textContent.split(/\s+—\s+/);s.dataset.lab=ht[0].trim();if(ht.length===2&&!h.children.length){h.textContent=ht[0].trim();h.appendChild(mk('span','v2-sub',ht[1].trim()))}}
 });
 
+/* 한 쪽에 담기엔 긴 곳은 소제목에서 나눈다(글과 그림의 양으로 셈) */
+function load(ns){return ns.reduce(function(a,n){return n.nodeType===1?a+n.textContent.replace(/\s+/g,'').length+$('figure,.ws-pick,.ws-gr,.ws-mapbar,table,textarea',n).length*260+(n.matches('figure,table,.ws-pick')?260:0):a},0)}
+secs.slice().forEach(function(s){
+  if(s.querySelector('.v3-ev')||s.querySelector('.v3-evb')||load([].slice.call(s.children))<2300)return;
+  var hs=[].filter.call(s.children,function(e){return e.tagName==='H3'});if(hs.length<2)return;
+  var kc=s.querySelector('.v2-kicker,.ws-do-tag'),nm=kc?kc.firstChild.textContent:'',h2=s.querySelector('h2'),ttl=s.dataset.lab,at=s,groups=[],g=[];
+  [].slice.call(s.children).forEach(function(e){if(e.tagName==='H3'&&load(g)>500){groups.push(g);g=[]}g.push(e)});groups.push(g);
+  if(groups.length>1&&load(groups[groups.length-1])<250){var tail=groups.pop();groups[groups.length-1]=groups[groups.length-1].concat(tail)}
+  groups.slice(1).forEach(function(q){var n=mk('section','v2-sec v3-sub'+(s.matches('.ws-do')?' ws-do':''));n.id=s.id+'-'+at.id.length+groups.indexOf(q);at.parentNode.insertBefore(n,at.nextSibling);
+    n.appendChild(mk('div','v2-kicker',(nm&&!/직접/.test(nm)?nm+' ':'')+(s.dataset.n&&nm.indexOf('단계')>0?h2.firstChild.textContent:(/직접/.test(nm)||!nm?ttl:''))));
+    q.forEach(function(e){n.appendChild(e)});n.dataset.lab=q[0].textContent.trim();n.dataset.sub='1';secs.splice(secs.indexOf(at)+1,0,n);at=n});
+});
+
 /* 5. 쪽 나누기 */
 var pages=[];function page(t){var p={t:t,els:[],part:''};pages.push(p);return p}
 var hero=C.querySelector('.hero-section'),info=C.querySelector('.student-info'),bar=C.querySelector('.control-bar');
@@ -115,7 +131,7 @@ secs.forEach(function(s){
   if(/학습 목표/.test(r)&&pages.length===1){cover.els.push(s);s.classList.add('v3-goal');return}
   if(/(예고|다음 시간)/.test(r)&&pages.length>1){pages[pages.length-1].els.push(s);return}
   if(join){join.els.push(s);join.t=s.dataset.lab;join=null;return}
-  var p=page(s.dataset.lab||'');p.part=part;p.n=s.dataset.n||'';p.els.push(s);
+  var p=page(s.dataset.lab||'');p.sub=!!s.dataset.sub;p.part=part;p.n=s.dataset.n||'';p.els.push(s);
   if(s.dataset.part&&s.textContent.trim().length<90&&!s.querySelector('input,textarea,figure'))join=p;
 });
 pages.forEach(function(p){p.kind=p.els.some(function(e){return e.matches('.ws-do')})?'do':'read'});
@@ -153,12 +169,12 @@ if(!TEACH){
 pages.forEach(function(p,i){p.els.forEach(function(e){e.classList.add('v3-pg');e.dataset.pg=i})});
 
 /* 7. 윗줄·차례·넘김 */
-if(bar){bar.classList.add('v3-bar');var bt=mk('span','v3-bt',(hero&&hero.querySelector('.v3-code')||{textContent:''}).textContent);if(!TEACH)bt.appendChild(mk('small','v3-cnt'));bar.insertBefore(bt,bar.firstChild);
+if(bar){bar.classList.add('v3-bar');var bt=mk('span','v3-bt',(hero&&(hero.querySelector('.v3-code')||hero.querySelector('.v3-title'))||{textContent:''}).textContent);if(!TEACH)bt.appendChild(mk('small','v3-cnt'));bar.insertBefore(bt,bar.firstChild);
   $('button,a',bar).forEach(function(b){strip(b)})}
 var toc=mk('nav','v3-toc');toc.setAttribute('aria-label','차례');
 var lst=mk('ol');toc.appendChild(lst);var lp='';
 pages.forEach(function(p,i){if(p.part!==lp&&p.part){lst.appendChild(mk('li','v3-tp',p.part));lp=p.part}
-  var li=mk('li'),b=mk('button');b.type='button';b.dataset.go=i;b.appendChild(mk('span','n',p.n||''));b.appendChild(mk('span','t',p.t));b.appendChild(mk('span','c'));li.className='k-'+p.kind;li.appendChild(b);lst.appendChild(li);p.b=b});
+  var li=mk('li'),b=mk('button');b.type='button';b.dataset.go=i;b.appendChild(mk('span','n',p.n||''));b.appendChild(mk('span','t',p.t));b.appendChild(mk('span','c'));li.className='k-'+p.kind+(p.sub?' sub':'');li.appendChild(b);lst.appendChild(li);p.b=b});
 var md=mk('button','v3-mode');md.type='button';toc.appendChild(md);
 C.insertBefore(toc,C.firstChild);
 var nav=mk('div','v3-nav');nav.innerHTML='<button type="button" class="v3-pv"><i></i><span>이전</span></button><button type="button" class="v3-ix" aria-expanded="false"><span class="v3-seg" aria-hidden="true"></span><b></b></button><button type="button" class="v3-nx"><span></span><i></i></button>';
@@ -186,8 +202,14 @@ function go(i,o){o=o||{};i=Math.max(0,Math.min(pages.length-1,i));curp=i;H.class
   nav.querySelector('.v3-pv').disabled=i===0;var nx=nav.querySelector('.v3-nx');nx.disabled=i===pages.length-1;nx.firstChild.textContent=i===0?'시작하기':(i===pages.length-1?'끝':(pages[i+1].n?pages[i+1].n+'단계로':(pages[i+1].kind==='fin'?'마무리로':((pages[i+1].t.match(/^활동\s*\d+/)||[''])[0]||'다음'))));
   nav.querySelector('.v3-ix b').textContent='차례 '+(i+1)+'/'+pages.length;
   if(pages[i].kind==='fin')finish();
-  if(!o.quiet){sv(KEY,i);if(paged)scrollTo(0,0);else if(!o.stay)pages[i].els[0].scrollIntoView();var h=pages[i].els[0].querySelector('h1,h2');if(h&&!o.stay){h.tabIndex=-1;h.focus({preventScroll:true})}}
-  $('textarea').forEach(grow);dispatchEvent(new Event('resize'));}
+  $('textarea').forEach(grow);
+  if(!o.quiet){sv(KEY,i);if(paged)scrollTo(0,0);else if(!o.stay)jump(i);var h=pages[i].els[0].querySelector('h1,h2');if(h&&!o.stay){h.tabIndex=-1;h.focus({preventScroll:true})}}
+  if(!o.mark)dispatchEvent(new Event('resize'));}
+/* 그림이 뒤늦게 실려 자리가 밀리면 두 번 더 맞춘다 */
+var jt=0;function jump(i){var e=pages[i].els[0];e.scrollIntoView();clearTimeout(jt);var n=0;(function f(){jt=setTimeout(function(){e.scrollIntoView();if(++n<3)f();else jt=0},260)})()}
+['wheel','touchstart'].forEach(function(t){addEventListener(t,function(){clearTimeout(jt);jt=0},{passive:true})});
+/* 이어서 볼 때는 스크롤한 자리를 차례가 따라간다 */
+var tk=0;addEventListener('scroll',function(){if(paged||tk||jt)return;tk=setTimeout(function(){tk=0;var k=0;pages.forEach(function(p,i){if(p.els[0].getBoundingClientRect().top<innerHeight*.35)k=i});if(k!==curp)go(k,{quiet:1,mark:1})},120)},{passive:true});
 function mode(p){paged=p;H.classList.toggle('v3-paged',p);md.textContent=p?'모두 이어서 보기':'한 쪽씩 보기';sv('v3m',p?'1':'0')}
 function reveal(el){var x=el.closest&&el.closest('.v3-pg');if(paged&&x&&!x.classList.contains('on'))go(+x.dataset.pg,{stay:1,quiet:1})}
 md.onclick=function(){mode(!paged);go(curp)};
