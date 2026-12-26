@@ -5262,7 +5262,7 @@ def main():
     #   입력칸·data-id·정답은 건드리지 않는다(배치·모양만). 키가 없는 차시는 출력이 이전과 같다.
     with open(blank_file, 'r', encoding='utf-8') as _f:
         _dm = re.search(r'^design:[ \t]*["\']?(v2|v3)["\']?[ \t]*$', _f.read()[:3000], re.M)
-    _design = _dm.group(1) if _dm else None
+    _design = _design0 = _dm.group(1) if _dm else None
     # 2026-10-28 천대현(사회 7-4 시험판 → «사회는 샘플대로 7-5차시부터») — v2 위의 사회 층, opt-in.
     #   frontmatter `design_layer: 사회교재` 이면 ws_design/v2s(표지 세 층·넘김 카드뉴스·교과서 상자 결 맞춤)와
     #   v2t(『Human Mosaic』식 다섯 렌즈·장 끝 상자)를 덧씌운다. 렌즈는 `lens: "1단계=지역,이동; 활동 1=경관"`,
@@ -5355,6 +5355,11 @@ def main():
         if 'blank-input' in h:
             i = h.rfind('</body>')
             h = h[:i] + '<script id="ws-blank-label">' + open(os.path.join(_dd, 'blank_label.js'), encoding='utf-8').read() + '</script>\n' + h[i:]
+        # 2026-12-26 천대현 «195편 새 틀로 바꿔 올려» — 학생 판(수업용·복습용, 채점 줄이 있는 것)은 원고의 design 값과 상관없이 v3(한 쪽씩 넘기는 책).
+        #   평가지(exam_mode)와 정답편은 전과 같다. 옛 모양이 필요하면 환경변수 WS_OLD_LOOK=1.
+        _design = _design0
+        if 'id="score"' in h and not exam_mode and os.environ.get('WS_OLD_LOOK') != '1':
+            _design = 'v3'
         if not _design:
             return h
         _css = open(os.path.join(_dd, _design + '.css'), encoding='utf-8').read()

@@ -188,6 +188,8 @@ except Exception:
 if md and os.path.exists(md):
     _v2key = bool(re.search(r'^design:[ \t]*["\']?v2["\']?[ \t]*$', open(md, encoding="utf-8").read()[:3000], re.M))
     _v2html = 'id="ws-design-v2-js"' in s
+    if 'id="ws-design-v3-js"' in s:   # 12/26부터 학생 판은 모두 v3(원고 값과 상관없이)
+        ok.append("디자인 v3 입힘"); _v2key = _v2html = False
     if _v2key or _v2html:
         (ok if _v2key == _v2html else red).append(f"디자인 v2 원고 {'켬' if _v2key else '없음'} · 발행본 {'입힘' if _v2html else '안 입힘'}")
 

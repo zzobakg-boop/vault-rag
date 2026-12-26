@@ -8,7 +8,7 @@ function firstText(el){var w=D.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;while
 var EMO=/^[\s←-⇿⌀-⏿☀-➿⬀-⯿️‍\uD83C-􏰀-\uDFFF]+/;
 function undash(s){var n=s.nextSibling;if(n&&n.nodeType===3)n.nodeValue=n.nodeValue.replace(/^\s*[—–]\s*/,' ')}
 function strip(el){var n=firstText(el);if(n)n.nodeValue=n.nodeValue.replace(EMO,'').replace(/^\s+/,'')}
-if(/^\s*사회/.test(D.title)||/^\s*사회/.test((D.querySelector('.hero-title')||{}).textContent||''))H.classList.add('v3-soc');
+if(/^\s*(사회|값과 놀이)|8차시 — 법을 만드는 국회/.test(D.title)||/^\s*사회/.test((D.querySelector('.hero-title')||{}).textContent||''))H.classList.add('v3-soc');
 if(TEACH)H.classList.add('v3-teach');
 if(D.getElementById('ws-voice-avatar'))H.classList.add('v3-av');
 
@@ -43,7 +43,7 @@ function grow(t){if(!t.offsetParent)return;t.style.height='auto';t.style.height=
 if(!TEACH)$('input.activity-input',C).forEach(function(i){
   var w=parseInt(i.style.width)||0;if(w&&w<150)return;
   var t=D.createElement('textarea');[].forEach.call(i.attributes,function(a){if(a.name!=='type'&&a.name!=='style')t.setAttribute(a.name,a.value)});
-  t.rows=w>=300?2:1;t.value=i.value;t.classList.add('v3-ta');if(!t.getAttribute('aria-label'))t.setAttribute('aria-label',i.dataset.label||'답 쓰는 칸');i.parentNode.replaceChild(t,i);
+  t.rows=w>=300?2:1;t.value=i.value;t.classList.add('v3-ta');if(!t.getAttribute('aria-label'))t.setAttribute('aria-label',i.dataset.ttlel||'답 쓰는 칸');i.parentNode.replaceChild(t,i);
 });
 D.addEventListener('input',function(e){if(e.target.matches&&e.target.matches('textarea'))grow(e.target)});
 /* Enter는 다음 칸으로. 한글을 치는 중이면 글자만 끝낸다 */
@@ -98,57 +98,30 @@ secs.forEach(function(s){
 secs.forEach(function(s,k){
   s.id=s.id||'v2s'+k;var h=s.querySelector('h2');if(!h)return;var raw=h.textContent.trim();
   var m=raw.match(/^\S*\s*(\d+)단계:\s*(⭐\s*)?(.+?)(\s+—\s+(.+))?$/),p=raw.replace(EMO,'').match(/^(\d)교시(?:\s*—\s*(.+))?$/),a=raw.replace(EMO,'').match(/^(활동\s*\d*)\s*—\s*(.+)$/);
-  s.dataset.src=raw;strip(h);
+  s.dataset.src=raw;s.dataset.lab=m?m[1]+'단계':raw.replace(/^[^\w가-힣]+/,'').split('—')[0].trim();strip(h);
   if(m&&!h.querySelector('input')){s.classList.add('step');var kk=mk('div','v2-kicker');kk.appendChild(mk('b',null,m[1]+'단계'));if(m[2])kk.appendChild(mk('span','v3-star','가장 중요한 곳'));h.parentNode.insertBefore(kk,h);
-    h.textContent=m[3];if(m[5])h.appendChild(mk('span','v2-sub',m[5]));s.dataset.lab=m[3];s.dataset.n=m[1]}
-  else if(p){s.classList.add('v3-part');s.dataset.part=p[1]+'교시';var pk=mk('div','v2-kicker');pk.appendChild(mk('b',null,p[1]+'교시'));h.parentNode.insertBefore(pk,h);h.textContent=p[2]||p[1]+'교시';s.dataset.lab='여는 이야기'}
-  else if(a){var tg=s.querySelector('.ws-do-tag');if(tg)tg.textContent=a[1];h.textContent=a[2];s.dataset.lab=a[1]+' '+a[2]}
-  else{var ht=h.textContent.split(/\s+—\s+/);s.dataset.lab=ht[0].trim();if(ht.length===2&&!h.children.length){h.textContent=ht[0].trim();h.appendChild(mk('span','v2-sub',ht[1].trim()))}}
+    h.textContent=m[3];if(m[5])h.appendChild(mk('span','v2-sub',m[5]));s.dataset.ttl=m[3];s.dataset.n=m[1]}
+  else if(p){s.classList.add('v3-part');s.dataset.part=p[1]+'교시';var pk=mk('div','v2-kicker');pk.appendChild(mk('b',null,p[1]+'교시'));h.parentNode.insertBefore(pk,h);h.textContent=p[2]||p[1]+'교시';s.dataset.ttl='여는 이야기'}
+  else if(a){var tg=s.querySelector('.ws-do-tag');if(tg)tg.textContent=a[1];h.textContent=a[2];s.dataset.ttl=a[1]+' '+a[2]}
+  else{var ht=h.textContent.split(/\s+—\s+/);s.dataset.ttl=ht[0].trim();if(ht.length===2&&!h.children.length){h.textContent=ht[0].trim();h.appendChild(mk('span','v2-sub',ht[1].trim()))}}
 });
 
-/* 한 쪽에 담기엔 긴 곳은 소제목에서 나눈다(글과 그림의 양으로 셈) */
-function load(ns){return ns.reduce(function(a,n){return n.nodeType===1?a+n.textContent.replace(/\s+/g,'').length+$('figure,.ws-pick,.ws-gr,.ws-mapbar,table,textarea',n).length*260+(n.matches('figure,table,.ws-pick')?260:0):a},0)}
-secs.slice().forEach(function(s){
-  if(s.querySelector('.v3-ev')||s.querySelector('.v3-evb')||load([].slice.call(s.children))<2300)return;
-  var hs=[].filter.call(s.children,function(e){return e.tagName==='H3'});if(hs.length<2)return;
-  var kc=s.querySelector('.v2-kicker,.ws-do-tag'),nm=kc?kc.firstChild.textContent:'',h2=s.querySelector('h2'),ttl=s.dataset.lab,at=s,groups=[],g=[];
-  [].slice.call(s.children).forEach(function(e){if(e.tagName==='H3'&&load(g)>500){groups.push(g);g=[]}g.push(e)});groups.push(g);
-  if(groups.length>1&&load(groups[groups.length-1])<250){var tail=groups.pop();groups[groups.length-1]=groups[groups.length-1].concat(tail)}
-  groups.slice(1).forEach(function(q){var n=mk('section','v2-sec v3-sub'+(s.matches('.ws-do')?' ws-do':''));n.id=s.id+'-'+at.id.length+groups.indexOf(q);at.parentNode.insertBefore(n,at.nextSibling);
-    n.appendChild(mk('div','v2-kicker',(nm&&!/직접/.test(nm)?nm+' ':'')+(s.dataset.n&&nm.indexOf('단계')>0?h2.firstChild.textContent:(/직접/.test(nm)||!nm?ttl:''))));
-    q.forEach(function(e){n.appendChild(e)});n.dataset.lab=q[0].textContent.trim();n.dataset.sub='1';secs.splice(secs.indexOf(at)+1,0,n);at=n});
-});
-
-/* 5. 쪽 나누기 */
-var pages=[];function page(t){var p={t:t,els:[],part:''};pages.push(p);return p}
 var hero=C.querySelector('.hero-section'),info=C.querySelector('.student-info'),bar=C.querySelector('.control-bar');
-var cover=page('표지');
 /* 표지 판이 없던 옛 차시: 제목과 첫 그림으로 표지를 세운다 */
 if(!hero){hero=mk('section','hero-section');hero.appendChild(mk('h1','hero-title',D.title));var pf=pre.map(function(e){return e.matches('img')?e:e.querySelector('img')}).filter(Boolean)[0];
   if(pf){var ni=mk('img','hero-image');ni.src=pf.getAttribute('src');ni.alt=pf.alt;hero.appendChild(ni);var ph=pre.filter(function(e){return e.contains(pf)})[0];if(ph.textContent.trim().length<160){ph.hidden=true;ph.style.display='none'}}
   pre.forEach(function(e){if(e.tagName==='H1'||(e.textContent.trim()&&D.title.replace(/\s/g,'').indexOf(e.textContent.replace(EMO,'').replace(/\s/g,''))===0)){e.hidden=true;e.style.display='none'}});C.insertBefore(hero,C.firstChild)}
-cover.els.push(hero);if(info&&!hero)cover.els.push(info);pre.forEach(function(e){e.classList.add('v3-pre');strip(e);cover.els.push(e)});
-var part='',join=null;
-secs.forEach(function(s){
-  var r=s.dataset.src||'';if(s.dataset.part)part=s.dataset.part;
-  if(/학습 목표/.test(r)&&pages.length===1){cover.els.push(s);s.classList.add('v3-goal');return}
-  if(/(예고|다음 시간)/.test(r)&&pages.length>1){pages[pages.length-1].els.push(s);return}
-  if(join){join.els.push(s);join.t=s.dataset.lab;join=null;return}
-  var p=page(s.dataset.lab||'');p.sub=!!s.dataset.sub;p.part=part;p.n=s.dataset.n||'';p.els.push(s);
-  if(s.dataset.part&&s.textContent.trim().length<90&&!s.querySelector('input,textarea,figure'))join=p;
-});
-pages.forEach(function(p){p.kind=p.els.some(function(e){return e.matches('.ws-do')})?'do':'read'});
-
+pre.forEach(function(e){e.classList.add('v3-pre');strip(e)});
 /* 표지 */
 if(hero){
   var ht=hero.querySelector('.hero-title'),sub=hero.querySelector('.hero-subtitle'),im=hero.querySelector('.hero-image,.hero-ba,.hero-plate'),hook=hero.querySelector('.hero-hook'),kw=hero.querySelector('.hero-keywords');
-  if(ht&&!ht.children.length){var T=ht.textContent.trim(),q=T.match(/^(.*?)(\d+-\d+(?:-\d+)?(?:~\d+)?)(차시)?\s*(?:—|:)?\s*(.*)$/);
+  if(ht&&!ht.children.length){var T=ht.textContent.trim(),q=T.match(/^(.*?)(\d+-\d+(?:-\d+)?(?:~\d+(?:-\d+)?)?)(차시)?\s*(?:—|:)?\s*(.*)$/);
     if(q){var rest=q[4],nm=rest.match(/^["“'](.+?)["”']\s*\((.+)\)\s*$/)||null,big=rest,small='';
       if(nm){big=nm[1];small=nm[2]}else{var n2=rest.match(/^(.*?)\s*\(([^()]*)\)\s*$/);if(n2){big=n2[1];small=n2[2]}}
       ht.textContent='';var e1=mk('span','v3-code');e1.appendChild(mk('b',null,q[2]+(q[3]||'')));if(small)e1.appendChild(D.createTextNode(' '+small.replace(/\s*·\s*\d{4}학년도$/,'')));ht.appendChild(e1);ht.appendChild(mk('span','v3-title',big.replace(/^["“]|["”]$/g,'')||T));
       if(sub&&sub.textContent.replace(/["“”\s]/g,'')===big.replace(/["“”\s]/g,''))sub.hidden=true}
     else{var z=T.split(/\s+—\s+/);ht.textContent='';if(z.length>1)ht.appendChild(mk('span','v3-code',z[0]));ht.appendChild(mk('span','v3-title',z.length>1?z.slice(1).join(' — '):T))}}
-  if(im)hero.insertBefore(im,hero.firstChild);
+  if(im)hero.insertBefore(im,hero.firstChild);else hero.classList.add('v3-noimg');
   if(hook)hero.insertBefore(hook,ht?ht.nextSibling:null);
   if(sub&&!sub.hidden&&hook)hero.insertBefore(sub,hook);
   /* 반·번호는 첫 화면에서 바로 고르게 제목 바로 아래에 둔다 */
@@ -157,6 +130,35 @@ if(hero){
   var rh=D.getElementById('ws-restore-hint');if(rh&&info&&hero.contains(info))info.after(rh);
   if(kw){var kh=mk('p','v3-kwh','다 배우면 답할 수 있는 물음');hero.insertBefore(kh,kw)}
 }
+
+/* 5. 쪽 나누기: 뒤에 붙는 층이 모두 돈 다음(DOMContentLoaded)에 */
+function build(){
+/* 한 쪽에 담기엔 긴 곳은 소제목에서 나눈다(글과 그림의 양으로 셈) */
+function load(ns){return ns.reduce(function(a,n){return n.nodeType===1?a+n.textContent.replace(/\s+/g,'').length+$('figure,.ws-pick,.ws-gr,.ws-mapbar,table,textarea',n).length*260+(n.matches('figure,table,.ws-pick')?260:0):a},0)}
+secs.slice().forEach(function(s){
+  if(s.querySelector('.v3-ev')||s.querySelector('.v3-evb')||load([].slice.call(s.children))<2300)return;
+  var hs=[].filter.call(s.children,function(e){return e.tagName==='H3'});if(hs.length<2)return;
+  var kc=s.querySelector('.v2-kicker,.ws-do-tag'),nm=kc?kc.firstChild.textContent:'',h2=s.querySelector('h2'),ttl=s.dataset.ttl,at=s,groups=[],g=[];
+  [].slice.call(s.children).forEach(function(e){if(e.tagName==='H3'&&load(g)>500){groups.push(g);g=[]}g.push(e)});groups.push(g);
+  if(groups.length>1&&load(groups[groups.length-1])<250){var tail=groups.pop();groups[groups.length-1]=groups[groups.length-1].concat(tail)}
+  groups.slice(1).forEach(function(q){var n=mk('section','v2-sec v3-sub'+(s.matches('.ws-do')?' ws-do':''));n.id=s.id+'-'+at.id.length+groups.indexOf(q);at.parentNode.insertBefore(n,at.nextSibling);
+    n.appendChild(mk('div','v2-kicker',(nm&&!/직접/.test(nm)?nm+' ':'')+(s.dataset.n&&nm.indexOf('단계')>0?h2.firstChild.textContent:(/직접/.test(nm)||!nm?ttl:''))));
+    q.forEach(function(e){n.appendChild(e)});n.dataset.ttl=q[0].textContent.trim();n.dataset.sub='1';secs.splice(secs.indexOf(at)+1,0,n);at=n});
+});
+
+var pages=[];function page(t){var p={t:t,els:[],part:''};pages.push(p);return p}
+var cover=page('표지');
+cover.els.push(hero);if(info&&!hero)cover.els.push(info);pre.forEach(function(e){cover.els.push(e)});
+var part='',join=null;
+secs.forEach(function(s){
+  var r=s.dataset.src||'';if(s.dataset.part)part=s.dataset.part;
+  if(/학습 목표/.test(r)&&pages.length===1){cover.els.push(s);s.classList.add('v3-goal');return}
+  if(/(예고|다음 시간)/.test(r)&&pages.length>1){pages[pages.length-1].els.push(s);return}
+  if(join){join.els.push(s);join.t=s.dataset.ttl;join=null;return}
+  var p=page(s.dataset.ttl||'');p.sub=!!s.dataset.sub;p.part=part;p.n=s.dataset.n||'';p.els.push(s);
+  if(s.dataset.part&&s.textContent.trim().length<90&&!s.querySelector('input,textarea,figure'))join=p;
+});
+pages.forEach(function(p){p.kind=p.els.some(function(e){return e.matches('.ws-do')})?'do':'read'});
 
 /* 6. 마무리 쪽 */
 var fin=null,fmiss,fmine,fwho;
@@ -181,11 +183,11 @@ var lst=mk('ol');toc.appendChild(lst);var lp='';
 pages.forEach(function(p,i){if(p.part!==lp&&p.part){lst.appendChild(mk('li','v3-tp',p.part));lp=p.part}
   var li=mk('li'),b=mk('button');b.type='button';b.dataset.go=i;b.appendChild(mk('span','n',p.n||''));b.appendChild(mk('span','t',p.t));b.appendChild(mk('span','c'));li.className='k-'+p.kind+(p.sub?' sub':'');li.appendChild(b);lst.appendChild(li);p.b=b});
 var md=mk('button','v3-mode');md.type='button';toc.appendChild(md);
-C.insertBefore(toc,C.firstChild);
+C.appendChild(toc); /* 자리는 v3.css가 정한다. 문서 끝에 두어야 글로 자리를 찾는 층(더 생각 근거 단추)이 차례 글자를 먼저 잡지 않는다 */
 var nav=mk('div','v3-nav');nav.innerHTML='<button type="button" class="v3-pv"><i></i><span>이전</span></button><button type="button" class="v3-ix" aria-expanded="false"><span class="v3-seg" aria-hidden="true"></span><b></b></button><button type="button" class="v3-nx"><span></span><i></i></button>';
 C.appendChild(nav);
 var seg=nav.querySelector('.v3-seg');pages.forEach(function(p,i){p.g=mk('i','k-'+p.kind+(i&&(p.kind!==pages[i-1].kind||p.part!==pages[i-1].part)?' brk':''));seg.appendChild(p.g)});
-var curp=0,KEY='v3p:'+D.title,sv=function(k,v){try{v==null?0:sessionStorage.setItem(k,v);return sessionStorage.getItem(k)}catch(e){return null}};
+var curp=0,sv=function(k,v){try{v==null?0:sessionStorage.setItem(k,v);return sessionStorage.getItem(k)}catch(e){return null}};
 var paged=TEACH?sv('v3m')==='1':sv('v3m')!=='0';
 function fields(p){var a=[];p.els.forEach(function(e){a=a.concat($('.blank-input,.essay-input,.ox-input,.ox-group,.choice-group',e))});return a}
 function full(x){return x.matches('.ox-group,.choice-group')?!!x.dataset.selected:!!(x.value||'').trim()}
@@ -208,7 +210,7 @@ function go(i,o){o=o||{};i=Math.max(0,Math.min(pages.length-1,i));curp=i;H.class
   nav.querySelector('.v3-ix b').textContent='차례 '+(i+1)+'/'+pages.length;
   if(pages[i].kind==='fin')finish();
   $('textarea').forEach(grow);
-  if(!o.quiet){sv(KEY,i);if(paged)scrollTo(0,0);else if(!o.stay)jump(i);var h=pages[i].els[0].querySelector('h1,h2');if(h&&!o.stay){h.tabIndex=-1;h.focus({preventScroll:true})}}
+  if(!o.quiet){if(paged)scrollTo(0,0);else if(!o.stay)jump(i);var h=pages[i].els[0].querySelector('h1,h2');if(h&&!o.stay){h.tabIndex=-1;h.focus({preventScroll:true})}}
   if(!o.mark)dispatchEvent(new Event('resize'));}
 /* 그림이 뒤늦게 실려 자리가 밀리면 두 번 더 맞춘다 */
 var jt=0;function jump(i){var e=pages[i].els[0];e.scrollIntoView();clearTimeout(jt);var n=0;(function f(){jt=setTimeout(function(){e.scrollIntoView();if(++n<3)f();else jt=0},260)})()}
@@ -238,11 +240,15 @@ if(window.check&&!TEACH){var ck=window.check;window.check=function(){ck.apply(th
 if(window.reset){var rs=window.reset;window.reset=function(){rs.apply(this,arguments);tally();if(pages[curp].kind==='fin')finish()}}
 /* 뒤에 붙는 층이 새로 만든 조각은 바로 앞 조각의 쪽에 넣는다 */
 function late(){var last=0;[].forEach.call(C.children,function(e){if(e.matches('.v3-pg')){last=+e.dataset.pg;return}if(e.matches('.v3-toc,.v3-nav,.v3-bar,br,style,script'))return;e.classList.add('v3-pg');e.dataset.pg=last;pages[last].els.push(e);e.classList.toggle('on',last===curp)})}
-mode(paged);var h0=location.hash.match(/^#p(\d+)$/);go(h0?+h0[1]-1:+(sv(KEY)||0),{quiet:1});tally();
+mode(paged);var h0=location.hash.match(/^#p(\d+)$/);go(h0?+h0[1]-1:0,{quiet:1});tally();
+/* 다시 열면 늘 표지부터(천대현 12/26). 브라우저가 앞서 내려 둔 자리로 되돌리지 않게 한다 */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 setTimeout(function(){late();tally();var t=location.hash.length>1&&!h0&&D.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView()},0);
 addEventListener('load',function(){late();$('textarea').forEach(grow)});
 addEventListener('beforeprint',function(){$('.ws-fold',C).forEach(function(d){d.open=true})});
 ['si-cls','si-num'].forEach(function(i){var e=D.getElementById(i);if(e)e.addEventListener('change',function(){setTimeout(function(){tally();$('textarea').forEach(grow)},50)})});
 window.WSV3={go:go,pages:pages,mode:mode};
 WH.forEach(function(w){var h=w[1].querySelector('h2'),k=h&&h.previousElementSibling,b=mk('p','v3-when'),m=w[0].textContent.replace(EMO,'').match(/^(\d교시)\s*[—–:]?\s*([\s\S]*)$/);if(!h||!m)return;b.appendChild(mk('b',null,m[1]));if(m[2])b.appendChild(D.createTextNode(m[2]));h.parentNode.insertBefore(b,k&&k.matches('.v2-kicker')?k:h)});
+}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',build);else build();
 })();

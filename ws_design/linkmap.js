@@ -134,8 +134,12 @@ var liveR=document.createElement('div'); liveR.className='lm-live'; liveR.setAtt
 
 var active=null, fresh=false, printing=false, tags={}, groups={};
 /* 보이는가 — 닫힌 접기 안은 Chrome이 content-visibility로 숨겨 사각형이 남으니 따로 본다 */
+/* 한 쪽씩 넘기는 틀(v3)에서 지금 안 펴 놓은 쪽에 있는가 — 안 보일 뿐 이어진 것은 맞다 */
+function offPage(el){ var p=H.classList.contains('v3-paged')&&el&&el.closest('.v3-pg'); return !!p&&!p.classList.contains('on'); }
 function rendered(el){
-  if(!el||!el.getClientRects().length) return false;
+  if(!el) return false;
+  if(offPage(el)) return !el.closest('details:not([open])')||!!el.closest('summary');
+  if(!el.getClientRects().length) return false;
   for(var d=el.closest('details');d;d=d.parentElement&&d.parentElement.closest('details')){
     if(!d.open){ var sm=d.querySelector(':scope>summary'); if(!(sm&&sm.contains(el))) return false; } }
   if(el.checkVisibility&&!el.checkVisibility()) return false;
@@ -299,7 +303,7 @@ function gutterOK(){   /* 본문 상자 오른쪽에 이름표 칸(230px)이 있
   if(!r) r=C.getBoundingClientRect().right;
   return (H.clientWidth-r)>=230;
 }
-function lineMode(){ return WIDE.matches&&gutterOK(); }
+function lineMode(){ return WIDE.matches&&gutterOK()&&!(active&&linesOf(active).some(function(L){ return offPage(N[L.a].anchor)||offPage(N[L.b].anchor); })); }
 function layout(){
   refresh();
   if(!active) return;
@@ -433,6 +437,7 @@ function keepVisibleAboveSheet(el){
 }
 function goTo(o){
   if(o.chip||!o.anchor) return;
+  if(offPage(o.anchor)&&window.WSV3) WSV3.go(+o.anchor.closest('.v3-pg').dataset.pg);
   var sw=o.card&&o.card.closest('.pk-swipe, .op-swipe');
   if(sw&&swipeOff(o)){ sw.scrollTo({left:o.card.offsetLeft-sw.offsetLeft,behavior:RM.matches?'auto':'smooth'}); setTimeout(function(){ goTo(o); },RM.matches?60:420); return; }
   var el=o.anchor, r=el.getBoundingClientRect(), room=window.innerHeight-sheetH();

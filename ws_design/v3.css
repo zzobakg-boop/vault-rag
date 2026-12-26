@@ -257,3 +257,5 @@ textarea.v3-ta:focus,textarea.essay-input:focus{border-color:var(--c)!important;
  .container>.v3-bar.control-bar .btn,.container>.v3-bar.control-bar button{flex:none!important;padding:0 13px!important}
  .container>.v3-bar .v3-bt{flex:1 1 0;min-width:0}
 }
+/* 그림이 없는 표지는 제목이 윗변에 붙지 않게 */
+.container>.hero-section.v3-noimg{padding-top:40px!important}
