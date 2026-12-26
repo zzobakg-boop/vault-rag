@@ -153,6 +153,8 @@ if(hero){
   if(sub&&!sub.hidden&&hook)hero.insertBefore(sub,hook);
   /* 반·번호는 첫 화면에서 바로 고르게 제목 바로 아래에 둔다 */
   if(info&&ht)hero.insertBefore(info,(sub&&!sub.hidden?sub:ht).nextSibling);
+  /* 저장해 둔 답이 있다는 안내는 이름 칸 바로 아래 */
+  var rh=D.getElementById('ws-restore-hint');if(rh&&info&&hero.contains(info))info.after(rh);
   if(kw){var kh=mk('p','v3-kwh','다 배우면 답할 수 있는 물음');hero.insertBefore(kh,kw)}
 }
 
