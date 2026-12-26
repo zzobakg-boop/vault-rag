@@ -22,9 +22,10 @@
  * 2026-10-21 Code_review_sheet.gs의 10/20 개선(3열: 문항|학생 답|모범답안, 확신도·첫 제출, 틀린 답 연한 빨강)을
  *   이 파일로 옮겼다. 시트에는 이 파일 하나만 둔다.
  *
- * 메뉴 2종:
+ * 메뉴 3종 (🗂 두 줄은 Code_tab_tidy.gs 것):
  *   ① 이 탭 → 정리 시트   — 학생 1명 = 세로 블록. 한 학생을 통째로 읽을 때
  *   ② 서술형만 모아 보기  — essay-N 만 반·번호 순. 한 문항을 학생끼리 비교할 때
+ *   ③ 반 누적표           — 행은 번호, 열은 학습지, 칸은 마지막 제출의 총점. 분홍은 안 낸 것 (2026-12-26)
  *   ※ ①과 ②는 정반대 용도다. 목적에 따라 고른다.
  */
 
@@ -90,6 +91,10 @@ function onOpen() {
     .createMenu('📋 제출 보기')
     .addItem('① 이 탭 → 정리 시트 (학생별 세로)', 'buildReviewSheet')
     .addItem('② 서술형만 모아 보기 (문항별 비교)', 'extractEssays')
+    .addItem('③ 반 누적표 (낸 것·안 낸 것)', 'classTable')
+    .addSeparator()
+    .addItem('🗂 탭 정리하기 (과목별 + 목차)', 'tidyTabs')
+    .addItem('🗂 매일 아침 자동 정리 켜기/끄기', 'toggleTidyTrigger')
     .addToUi();
 }
 
@@ -314,4 +319,78 @@ function extractEssays() {
   }
   osh.activate();
   ui.alert('완료 — ' + out.length + '명 추출 (탭: ' + OUT + ')');
+}
+
+// ── ③ 반 누적표 (2026-12-26 천대현 "누적표도 넣어") ─────────────
+/**
+ * 제출 탭은 읽기만 하고, 결과는 '📊 누적표 …' 탭에만 쓴다(다시 만들면 그 탭만 새로 쓴다).
+ * 시트에 학년 칸이 없어 2학년 6반과 3학년 6반이 모두 '6'이다 → 과목을 꼭 함께 받는다.
+ * 명렬이 없으므로 행은 1번부터 '한 번이라도 낸 가장 큰 번호'까지다. 한 번도 안 낸 번호는 '제출 없음'(전출·결번일 수 있다).
+ */
+function classTable() {
+  var ui = SpreadsheetApp.getUi();
+  var ask = ui.prompt('반 누적표', '과목과 반을 적어 주세요. 예: 역사 6\n한 단원만 보려면 차시 앞 번호도: 역사 6 4-3', ui.ButtonSet.OK_CANCEL);
+  if (ask.getSelectedButton() !== ui.Button.OK) { return; }
+  var m = String(ask.getResponseText()).trim().match(/^(역사|사회)[①②]?\s*(\d)\s*반?(?:\s+(\S+))?$/);
+  if (!m) { ui.alert('"역사 6"처럼 과목과 반을 적어 주세요.'); return; }
+  var hide = ui.alert('반 누적표', '이름을 빼고 만들까요? (TV에 띄울 때는 "예")', ui.ButtonSet.YES_NO) === ui.Button.YES;
+  ui.alert(buildClassTable_(m[1], m[2], m[3] || '', hide));
+}
+
+/** 표를 만들고 알림 글을 돌려준다 */
+function buildClassTable_(subject, cls, unit, hide) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var works = {}, names = {}, max = 0;             // works[제목 열쇠] = { title, order, by: { 번호: {t, total, n} } }
+  ss.getSheets().forEach(function (sh) {
+    if (/^(📋|📝|📊)/.test(sh.getName()) || sh.getLastRow() < 2) { return; }
+    var values = sh.getDataRange().getValues(), hr = headerRow_(values);
+    if (hr < 0) { return; }
+    var head = values[hr].map(function (v) { return String(v).trim(); });
+    var iT = col_(head, '시각'), iW = col_(head, '학습지'), iC = col_(head, '반'), iN = col_(head, '번호'), iM = col_(head, '이름'), iS = col_(head, '총점');
+    for (var r = 0; r < values.length; r++) {
+      if (r === hr) { continue; }
+      var row = values[r], num = n_(row[iN]);
+      if (iC < 0 || String(row[iC]).replace(/\D/g, '') !== cls || num > 60) { continue; }
+      var title = String((iW >= 0 && row[iW]) || sh.getName());
+      if (title.indexOf(subject) !== 0 && title.indexOf(' ' + subject) < 0) { continue; }
+      var code = (title.match(/\d+(?:-\d+)+(?:~\d+)?/) || title.match(/\d+(?:[~-]\d+)?(?=차시)/) || [''])[0];
+      if (unit && code !== unit && code.indexOf(unit + '-') !== 0 && code.indexOf(unit + '~') !== 0) { continue; }
+      var key = title.replace(/[^0-9A-Za-z가-힣]/g, '');   // 물음표 하나 차이로 갈린 탭을 한 열로
+      var w = works[key] || (works[key] = { title: shortTitle_(title), first: Infinity, by: {} });
+      var t = iT >= 0 ? new Date(row[iT]).getTime() : NaN; if (isNaN(t)) { t = 0; }
+      if (t && t < w.first) { w.first = t; }
+      var had = w.by[num];
+      w.by[num] = { t: had && had.t > t ? had.t : t, total: had && had.t > t ? had.total : (iS >= 0 ? row[iS] : ''), n: (had ? had.n : 0) + 1 };
+      if (iM >= 0 && row[iM] && (!names[num] || t >= names[num].t)) { names[num] = { t: t, v: row[iM] }; }
+      if (num > max) { max = num; }
+    }
+  });
+  var list = Object.keys(works).map(function (k) { return works[k]; }).sort(function (a, b) { return a.first - b.first; });
+  if (!list.length) { return subject + ' ' + cls + '반' + (unit ? ' ' + unit : '') + ' 제출을 찾지 못했습니다.'; }
+
+  var table = [['번호', '이름'].concat(list.map(function (w) { return w.title; })).concat(['낸 수'])], bg = [table[0].map(function () { return '#e8f0fe'; })];
+  for (var i = 1; i <= max; i++) {
+    var line = [i, hide ? '' : (names[i] ? names[i].v : '제출 없음')], color = [null, null], cnt = 0;
+    list.forEach(function (w) {
+      var g = w.by[i];
+      if (g) { cnt++; line.push(g.total === '' || g.total == null ? '냄' : g.total); color.push(null); } else { line.push(''); color.push('#fde2e1'); }
+    });
+    table.push(line.concat([cnt + '편'])); bg.push(color.concat([null]));
+  }
+  var outName = '📊 누적표 ' + subject + ' ' + cls + '반' + (unit ? ' ' + unit : ''), out = ss.getSheetByName(outName);
+  if (out) { out.clear(); } else { out = ss.insertSheet(outName); }
+  var rng = out.getRange(1, 1, table.length, table[0].length);
+  rng.setValues(table).setBackgrounds(bg);
+  out.getRange(1, 1, 1, table[0].length).setFontWeight('bold').setWrap(true).setVerticalAlignment('top');
+  out.setFrozenRows(1); out.setFrozenColumns(2);
+  out.setColumnWidth(1, 48); out.setColumnWidth(2, 80);
+  for (var c = 3; c < 3 + list.length; c++) { out.setColumnWidth(c, 110); }
+  out.activate();
+  return '완료 — "' + outName + '" (학습지 ' + list.length + '편, 1~' + max + '번). 분홍은 안 낸 것입니다.';
+}
+
+/** 열 머리용 짧은 제목: '역사① Ⅳ단원 4-3-2 — … (신항로 개척)' → '4-3-2 신항로 개척' */
+function shortTitle_(t) {
+  var a = String(t).match(/(\d+(?:-\d+)+(?:~\d+)?)(?:차시)?\s+—.*\(([^()]*)\)[^()]*$/);
+  return a ? a[1] + ' ' + a[2] : String(t).replace(/^(역사|사회)[①②]\s*/, '').slice(0, 40);
 }
