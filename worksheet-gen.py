@@ -5261,8 +5261,8 @@ def main():
     #   본문 17px·줄간격 1.85·단계 카드·입담/교과서/질문 목소리 구분·오늘의 길(접기·왼쪽/위 고르기·채운 칸).
     #   입력칸·data-id·정답은 건드리지 않는다(배치·모양만). 키가 없는 차시는 출력이 이전과 같다.
     with open(blank_file, 'r', encoding='utf-8') as _f:
-        _dm = re.search(r'^design:[ \t]*["\']?(v2)["\']?[ \t]*$', _f.read()[:3000], re.M)
-    _design = _dm.group(1) if _dm else None
+        _dm = re.search(r'^design:[ \t]*["\']?(v2|v3)["\']?[ \t]*$', _f.read()[:3000], re.M)
+    _design = _design0 = _dm.group(1) if _dm else None
     # 2026-10-28 천대현(사회 7-4 시험판 → «사회는 샘플대로 7-5차시부터») — v2 위의 사회 층, opt-in.
     #   frontmatter `design_layer: 사회교재` 이면 ws_design/v2s(표지 세 층·넘김 카드뉴스·교과서 상자 결 맞춤)와
     #   v2t(『Human Mosaic』식 다섯 렌즈·장 끝 상자)를 덧씌운다. 렌즈는 `lens: "1단계=지역,이동; 활동 1=경관"`,
@@ -5355,13 +5355,31 @@ def main():
         if 'blank-input' in h:
             i = h.rfind('</body>')
             h = h[:i] + '<script id="ws-blank-label">' + open(os.path.join(_dd, 'blank_label.js'), encoding='utf-8').read() + '</script>\n' + h[i:]
+        # 2026-12-26 천대현 «195편 새 틀로 바꿔 올려» — 학생 판(수업용·복습용, 채점 줄이 있는 것)은 원고의 design 값과 상관없이 v3(한 쪽씩 넘기는 책).
+        #   평가지(exam_mode)와 정답편은 전과 같다. 옛 모양이 필요하면 환경변수 WS_OLD_LOOK=1.
+        _design = _design0
+        if 'id="score"' in h and not exam_mode and os.environ.get('WS_OLD_LOOK') != '1':
+            _design = 'v3'
         if not _design:
             return h
         _css = open(os.path.join(_dd, _design + '.css'), encoding='utf-8').read()
         _js = open(os.path.join(_dd, _design + '.js'), encoding='utf-8').read()
+        # 2026-12-25 시험 — design: v3 = 한 쪽씩 넘기는 책(ws_design/v3.*). v2 층 자리에 들어가고, 뒤 층(v2s·v2t·gloss·linkmap)은 그대로 얹힌다.
+        if _design == 'v3':
+            h = h.replace('</head>', '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">\n</head>', 1)
         h = h.replace('</head>', '<style id="ws-design-' + _design + '">' + _css + '</style>\n</head>', 1)
         i = h.rfind('</body>')
         h = h[:i] + '<script id="ws-design-' + _design + '-js">' + _js + '</script>\n' + h[i:]
+        # 움직이는 활동: 원고에 <div data-fx="이름"></div>, 원고 곁에 화면.js(필수)·화면.css(선택). v3에서만.
+        if _design == 'v3' and re.search(r'<div data-fx="', h):
+            _sd = os.path.dirname(os.path.abspath(blank_file)); _rd = lambda p: open(p, encoding='utf-8').read() if os.path.exists(p) else ''
+            _fj = _rd(os.path.join(_sd, '화면.js'))
+            _miss = [k for k in re.findall(r'<div data-fx="([^"]+)"', h) if not re.search(r'\.on\(\s*["\']' + re.escape(k) + r'["\']', _fj)]
+            if _miss:
+                print('🔴 화면.js에 없는 활동:', ', '.join(_miss))
+            h = h.replace('</head>', '<style id="ws-fx-css">' + _rd(os.path.join(_dd, 'fx.css')) + _rd(os.path.join(_sd, '화면.css')) + '</style>\n</head>', 1)
+            i = h.rfind('</body>')
+            h = h[:i] + '<script id="ws-fx-js">' + _rd(os.path.join(_dd, 'fx.js')) + _fj + '\n' + _rd(os.path.join(_dd, 'fx_run.js')) + '</script>\n' + h[i:]
         # 2026-11-11 천대현(4-3-3 검토판 «선생님 입담에 비율을 그대로 두되 어울리는 선생님 캐릭터를 넣고 그 선생님이 말하는 것처럼») — opt-in.
         #   frontmatter `voice_avatar: <images 안 파일 이름>` 이면 입담 상자 왼쪽 🎙️ 자리에 그 얼굴을 두고, 상자를 그 사람이 말하는
         #   말풍선(꼬리 달린 상자)으로 바꾼다. 상자 폭·글자 크기는 그대로. 키가 없는 차시는 출력이 이전과 같다.
